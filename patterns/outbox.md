@@ -12,7 +12,7 @@ Apply the person's channel preferences and quiet hours, the item's confidentiali
 
 Record the actual destination and distinguish pending, confirmed, failed, and unknown delivery. Reconcile an unknown send before repeating it across channels. A sent message does not mean a person saw it or made the decision. Link any required response back to the [commitment](commitments.md); if it does not arrive, keep the decision open, expire it, or block the dependent action. Silence never supplies approval.
 
-The [Interaction Agent](interaction-agent.md) still answers direct turns on its latency budget; those replies do not wait behind the Outbox. The [Feed](feed.md) decides when the system may need to wake an agent. The Outbox decides when it is useful and appropriate to reach a person. It does not authorize disclosure or bypass the [Supervisor Agent](supervisor-agent.md).
+Direct replies and corrections use [Steering's interaction path](interaction-agent.md#treat-latency-as-a-design-constraint); they do not wait behind the Outbox. The [Feed](feed.md) decides when the system may need to wake an agent. The Outbox decides when it is useful and appropriate to reach a person. It does not authorize disclosure or bypass [Oversight](supervisor-agent.md).
 
 ## First study
 

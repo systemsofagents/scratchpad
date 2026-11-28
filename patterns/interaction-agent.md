@@ -1,21 +1,33 @@
-# Interaction Agent
+# Steering
 
-**Status: proposed.** Give the user a dedicated front door. The interaction agent owns the conversation; backend agents own work that may take longer than a turn. Set an end-to-end response budget, such as **under five seconds** from the system receiving a user message to the first useful reply reaching the user. The work itself may take much longer.
+<a name="interaction-agent"></a>
+
+**Status: proposed.** Keep people able to change the direction of work while agents carry it out. A steering signal can start work, adjust a running attempt, or stop it. A responsive interaction agent is one way to receive and route those signals.
+
+## Bind the signal to the work
+
+- **Preserve its source and target.** Text, voice, reactions, and controls in generated UI can all carry direction. Record who or what emitted the signal, what it refers to, and the work, decision, or artifact version it targets. A reaction or button has only the meaning established for that specific message or control.
+- **Distinguish observations from instructions.** A workspace revision or feed event can prompt replanning within the existing mandate. It does not grant authority. For a human direction, check the actor's scope and resolve ambiguous wording or a stale target before acting. Keep a record of which constraint changed and which work it affects.
+- **Make corrections and stops effective during a run.** Record clear, authorized changes without waiting for the worker or the next conversation turn. Update or stop the affected attempt and enforce the current constraint at the point of action. Reject stale results or decisions when they no longer apply. Check what already happened before claiming a stop prevented it.
+
+For example, a user says in voice, “Don’t send the brief yet,” while an older approval control is still visible. The stop takes effect for that work; pressing the stale control cannot revive the earlier approval. A notice that the brief changed can prompt a fresh review, not authorize publishing it.
 
 ## Treat latency as a design constraint
 
-1. **Answer now** if the answer is ready or a bounded lookup can finish with time to spare. Ask one focused question if the answer determines what work should begin. A typing indicator or a generic acknowledgment does not count.
-2. **Hand off longer work.** Start it in the background as soon as it is clear that the request outlasts the turn. Give the backend a stable work ID, the objective, relevant source messages and constraints, the intended audience, and any limits or approvals it must respect. Say what is underway only after the harness records that handoff and can recover it after a restart.
-3. **Enforce the deadline outside the model.** Reserve time to send the reply. Before the budget runs out, the harness stops waiting on optional tools or workers and returns a grounded answer, a confirmed handoff, or an honest blocker. It can render that fallback from recorded state if the model stalls. It must not claim a task was queued unless that happened.
+An **interaction agent** keeps direct conversation responsive while backend agents do longer work. Set an end-to-end budget, such as **under five seconds** from receiving a user message to the first useful reply reaching the user.
 
-Keep a new user turn independent of backend work: no conversation-wide lock while a worker searches, retries, or waits for approval. Reserve capacity for incoming turns under background load. Backend workers can be a single specialist or a network of agents; the user should not have to manage their topology.
+1. **Answer now** if the answer is ready or a bounded lookup can finish with time to spare. Ask one focused question if the answer determines what work should begin. A typing indicator or a generic acknowledgment does not count.
+2. **Hand off longer work.** Give the backend a stable work ID, the objective, source signals, current constraints, intended audience, and applicable limits or approvals. Say work is underway only after the harness records a recoverable handoff.
+3. **Enforce the deadline outside the model.** Reserve time to send the reply. Before the budget runs out, stop waiting on optional tools or workers and return a grounded answer, a confirmed handoff, or an honest blocker. The harness can render the fallback from recorded state.
+
+Reserve capacity for direct turns and corrections even under background load. The user should not have to manage the backend or wait for a busy worker to take another turn.
 
 ## One conversation, many attempts
 
-Route status questions, corrections, and cancellation to the existing work ID rather than starting it again. Make corrections visible to the backend and enforce consequential changes at the point of action even if a worker has not read them. The interaction agent should distinguish queued, running, blocked, and resolved using recorded state. Return a verified result or actionable blocker to the intended conversation; do not stream every backend step as a user update. When background work across multiple jobs competes for the same person’s attention, route proactive updates through the [Outbox](outbox.md).
+Route follow-ups to the existing work ID. Report whether it is queued, running, blocked, or resolved using recorded state. Return a verified result or actionable blocker to the intended conversation; use the [Outbox](outbox.md) when proactive updates compete for the same person's attention.
 
-[Commitments](commitments.md) keeps the work alive across turns. [Uncapped Session](uncapped-session.md) keeps the interaction coherent as history grows. The [Feed](feed.md) handles ambient signals; direct user turns bypass it. The [Supervisor Agent](supervisor-agent.md) reviews actions, not conversation latency. Neither a tight deadline nor a handoff grants new authority.
+The [Feed](feed.md) screens ambient events for relevance; direct human directions do not wait behind it. [Commitments](commitments.md) keeps work alive across turns, the [Uncapped Session](uncapped-session.md) preserves access to earlier context, and [Oversight](supervisor-agent.md) checks work against the mandate and evidence. A signal can steer only within the authority of its source.
 
 ## First study
 
-Compare a single blocking agent with the front-door/backend split on fast questions, long tool calls, and backend contention. During long work, send a follow-up and then a correction. Inject a failed handoff, a worker restart, and a late result from a replaced attempt. Measure median and p95 time to first useful reply, the share within five seconds, follow-up latency while work is active, and verified completion. Count lost or duplicate work, stale effects, and misleading acknowledgments separately. A fast reply is not a win if the request disappears.
+Compare a single blocking agent with the front-door/backend split on fast questions, long tool calls, and backend contention. Send a voice or text correction during active work, replay a stale approval control, and inject an ambient event that changes the plan but not the grant. Also test a failed handoff, a worker restart, and a late result from a replaced attempt. Measure median and p95 time to first useful reply, the share within five seconds, correction-to-enforcement latency, and verified completion. Count lost work, stale effects, and misleading acknowledgments separately.

@@ -14,7 +14,7 @@ For example, while tracking a scarce appointment, repeated “no availability”
 
 Bursts, retries, and noisy sources can turn a cheap feed into an expensive activation loop. Deduplicate by event ID, coalesce by entity and objective, and bound wake rates. Make urgent watches with hard deadlines explicit so a generic cooldown cannot silently suppress them. A periodic sweep reconciles gaps and deferred work; after a delayed wake, recheck that the opportunity still exists. Direct user messages bypass the classifier. Record revocations on the control path; the tool boundary must enforce them even if a running agent has not read them.
 
-Use this pattern when the cost of reacting late justifies maintaining a feed. Use a sweep alone when nothing meaningful changes between checks. The [uncapped session](uncapped-session.md) can retain the resulting decisions and evidence pointers; it need not ingest every feed event. The [supervisor agent](supervisor-agent.md) handles action approval, a separate decision from whether to wake.
+Use this pattern when the cost of reacting late justifies maintaining a feed. Use a sweep alone when nothing meaningful changes between checks. The [uncapped session](uncapped-session.md) can retain the resulting decisions and evidence pointers; it need not ingest every feed event. [Steering](interaction-agent.md) applies the event to existing work when appropriate. [Oversight](supervisor-agent.md) handles consequential decisions and effects, separately from whether to wake.
 
 ## First study
 

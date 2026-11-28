@@ -33,7 +33,7 @@ user message or notification ──► main chat agent
 
 For a [shared room](shared-session.md#room-exchange-activation), the journal remains authoritative. Checkpoints and recall are views assembled for particular agents. Apply current access rules when building or reusing a view; a summary of restricted evidence inherits its restrictions. A checkpoint cannot override a newer applicable correction.
 
-When the main chat agent is a latency-bounded [Interaction Agent](interaction-agent.md), it can hand off long jobs while the conversation stays available. The three roles here govern context continuity, not who executes those jobs.
+When the main chat agent uses [Steering's interaction path](interaction-agent.md#treat-latency-as-a-design-constraint), it can hand off long jobs while the conversation stays available. The three roles here govern context continuity, not who executes those jobs.
 
 The three agents are independently triggered roles. They need not use three models or three machines. The harness enforces permissions, token limits, and retention; ordinary code can handle indexing and other mechanical work for the archivist.
 

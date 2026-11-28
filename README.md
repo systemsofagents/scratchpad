@@ -1,16 +1,27 @@
 # Systems of Agents
 
-How do we assemble agents that do useful work reliably over weeks and months? A personal agent should honor last month's correction. A group should make progress without overwriting each other's work. A research swarm should turn many attempts into results someone else can verify.
+How do we assemble people and agents that do useful work reliably over weeks and months? This public research notebook separates reusable designs, proposed experiments, and measured results. The pattern catalog is a set of hypotheses, not a claim that the systems work in production.
 
-This repository is a public research notebook and the foundation for a book-length synthesis. It separates reusable designs from proposed experiments and measured results. The current catalog is a set of hypotheses, not a claim that the systems work in production.
+## Two research pillars
+
+### Personal agent
+
+Preserve commitments and the intent behind them. Let people steer work while it runs, keep background work moving when they are away, and show what was actually delivered.
+### Research swarm
+
+Give agents scoped mandates to explore different lines of a hard problem. Use independent checks to separate promising ideas from results the group can build on, then measure verified progress under a budget.
+
+Shared rooms, scoped authority, and evidence link the two.
 
 ## Start with the system you want to build
 
 | If you want to build… | Start here |
 | --- | --- |
-| **A personal agent** that stays responsive and follows through | [Interaction Agent](patterns/interaction-agent.md) → [Feed](patterns/feed.md) → [Uncapped Session](patterns/uncapped-session.md) → [Commitments](patterns/commitments.md) |
-| **A room for people and agents** with shared work and bounded authority | [Shared Session](patterns/shared-session.md) → [Identity and Delegation](patterns/agent-identity-and-delegation.md) → [Supervisor Agent](patterns/supervisor-agent.md) |
-| **A research swarm** that accumulates verified progress | [Facts and Assumptions](patterns/facts-and-assumptions.md) → [Shared Session](patterns/shared-session.md) |
+| **A personal agent** that responds, notices changes, and follows through | [Steering](patterns/interaction-agent.md) → [Feed](patterns/feed.md) and [Outbox](patterns/outbox.md) → [Uncapped Session](patterns/uncapped-session.md) and [Commitments](patterns/commitments.md) |
+| **A room for people and agents** with shared work and bounded authority | [Shared Session](patterns/shared-session.md) → [Identity and Bounded Delegation](patterns/agent-identity-and-delegation.md) → [Oversight](patterns/supervisor-agent.md) |
+| **A research swarm** that accumulates verified progress | [Facts and Assumptions](patterns/facts-and-assumptions.md) → [Shared Session](patterns/shared-session.md) and [Commitments](patterns/commitments.md) → [Oversight](patterns/supervisor-agent.md) |
+
+The [pattern catalog](patterns/README.md) groups the same designs by responsibility: direct the work, keep it alive, and bound authority and verify outcomes.
 
 New to the terminology? Start with [Concepts](CONCEPTS.md). To see the boundaries meet, read the [proposed booking correction fixture](studies/04a-shared-session/README.md#cross-pattern-regression-fixture).
 

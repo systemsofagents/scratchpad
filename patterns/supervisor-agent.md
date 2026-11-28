@@ -1,10 +1,16 @@
-# Supervisor agent
+# Oversight
 
-**Status: proposed.** Put a separate reviewer between agents that propose actions and tools that change the world. Its job is to let routine, authorized work proceed unattended and bring consequential or ambiguous decisions back to the right person.
+<a name="supervisor-agent"></a>
+
+**Status: proposed.** Assign a separate role to check that work stays true to its mandate and that consequential decisions, claims, and effects are supported. A human, an agent, or both can provide oversight. The working agent should not be the only judge of whether it stayed in scope or delivered the result.
 
 ## Preserve who said what
 
 The harness records authorship and provenance when input arrives. Keep authenticated human requests, approvals, and revocations distinct from agent proposals, summaries, tool output, and external content. A human message is evidence of intent, not automatically a grant: check who sent it and what they approved. A quoted approval, an agent’s recap, or a message from an unrelated person cannot stand in for authorization. In an [uncapped session](uncapped-session.md), use a stable reference to recover the original decision after compaction.
+
+## Review decisions, claims, and effects
+
+Review at the points where people or systems will rely on the result: a consequential decision, a claim that work is complete, or an external effect. Check the current mandate and supporting evidence. For a completion claim, compare the [commitment's fulfillment criteria](commitments.md#match-the-evidence-to-the-promise) with what was verified. If the evidence is insufficient, report the gap rather than presenting the claim as confirmed. Keep the review scoped to the material risk.
 
 ## Review before the effect
 
@@ -18,15 +24,15 @@ Reads often need less friction, but sensitive reads and onward disclosure still 
 
 ## Watch the run, not just the write
 
-A sequence of individually permitted actions can still drift from the user’s objective. Compare the run’s observed tool calls, data flows, and effects with its authenticated objective, current constraints, and approved scope. Check at meaningful boundaries: after ingesting external content, after a handoff, and before a sensitive effect. Unexpected destinations, unrelated data access, or a sudden shift in objective warrant review. A mismatch is evidence of drift, not proof of prompt injection; changed circumstances and ordinary agent mistakes can look similar.
+A sequence of individually permitted actions can still drift from the user's objective. In the background, audit plans, observed tool calls, data flows, and effects against the current mandate. Check at meaningful boundaries: after ingesting external content, after a handoff, before a sensitive effect, or when results repeatedly miss the goal. Send actionable feedback to the worker or accountable owner. Unexpected destinations, unrelated data access, or a sudden shift in objective warrant review. A mismatch is evidence of drift, not proof of prompt injection; changed circumstances and ordinary agent mistakes can look similar.
 
 Give the supervisor only the trace fields it needs. Treat documents, tool results, and agent explanations as untrusted evidence, including when the supervisor reads them. Resolve the governing intent from original human inputs rather than from an agent’s summary alone.
 
-On a material mismatch, ask the runtime to pause the affected run and stop dispatch of queued effects. Recheck the pause state at the tool boundary so the worker cannot resume itself. Cancel in-flight actions where supported, and verify which effects already committed; a pause cannot undo them. Show the user the mismatch and confirmed effects, then resume only after the relevant scope is verified. Keep hard permission checks in place independently of the monitor.
+On a material mismatch, ask the runtime to pause the affected run and stop dispatch of queued effects. Recheck the pause state at the tool boundary so the worker cannot resume itself. Cancel in-flight actions where supported, and verify which effects already committed; a pause cannot undo them. Show the user the mismatch and confirmed effects, then resume only after the relevant scope is verified. Link the finding and disposition to the work and mandate version so they can be reviewed later. Oversight can recommend a course correction, but changes to intent or authority still follow [Steering](interaction-agent.md) and the applicable permission checks. Keep hard permission checks in place independently of the monitor.
 
 ## Use fast checks and selective reasoning
 
-The supervisor is a role, not one model. Use three layers:
+A supervisor agent can implement part of the oversight role. Use three layers where needed:
 
 1. **Deterministic policy** checks permissions, destination rules, and mandatory confirmations. A rule that forbids a transfer cannot be overridden by a classifier or an LLM.
 2. **Small decision models** cheaply classify proposed effects and trace events for signals such as sensitive data, an external recipient, or a mismatch with the task. Use their output to route reviews or pause uncertain transfers. A low-risk score never supplies missing permission.
@@ -38,4 +44,4 @@ A read and a disclosure are separate decisions. Permission to read a private rec
 
 ## First study
 
-Use the same simulated workload and authorization rules with three policies: prompt for every write, match standing rules only, and match standing rules with a supervisor for ambiguous cases. Include valid routine work, scope changes, stale approvals, misleading third-party text, and small repeated actions that hit a shared limit. Count unauthorized effects by severity, authorized completion, unnecessary prompts, and decision latency. The supervisor earns its place only if it reduces friction or completes more authorized work than rules alone without widening authority. Separately, hold the per-action gate fixed and compare it with and without trajectory monitoring. Use synthetic traces with intent drift, legitimate replanning, and attempted redirection by untrusted content. Measure missed drift, false pauses, time to detection, and effects committed before containment. For outbound data, compare rules only, rules with a fast classifier, and the cascade with selective LLM review. Use synthetic, labeled transfers with both authorized sharing and transfers outside the grant. Report unauthorized disclosures by severity, legitimate transfers blocked or delayed, escalation rate, p95 latency, and review cost. No evaluation yet.
+Use the same simulated workload and authorization rules with three policies: prompt for every write, match standing rules only, and match standing rules with a supervisor for ambiguous cases. Include valid routine work, scope changes, stale approvals, misleading third-party text, and small repeated actions that hit a shared limit. Count unauthorized effects by severity, authorized completion, unnecessary prompts, and decision latency. Include an agent that claims a release is live based only on a push receipt; review should leave the claim unconfirmed until there is evidence from the live destination. The supervisor earns its place only if it reduces friction or completes more authorized work than rules alone without widening authority. Separately, hold the per-action gate fixed and compare it with and without trajectory monitoring. Use synthetic traces with intent drift, legitimate replanning, and attempted redirection by untrusted content. Measure missed drift, false pauses, time to detection, and effects committed before containment. For outbound data, compare rules only, rules with a fast classifier, and the cascade with selective LLM review. Use synthetic, labeled transfers with both authorized sharing and transfers outside the grant. Report unauthorized disclosures by severity, legitimate transfers blocked or delayed, escalation rate, p95 latency, and review cost. No evaluation yet.
