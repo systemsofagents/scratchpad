@@ -9,11 +9,21 @@
 
 A statement can be a fact about a report without being a fact about the world: “the vendor said the shipment arrived” is not the same as “the shipment arrived.” Repeating a claim across agents or carrying it through a summary does not strengthen its evidence.
 
+## Verify assumptions into facts
+
+When a suitable verifier is available, use it on assumptions that matter to a decision or that other work will build on. A verifier can be an authoritative read-back, a reproducible test, a formal checker, or a person inspecting primary evidence. Choose the claim and acceptance criteria before evaluating the result.
+
+- **Pass:** Promote only the exact claim the check supports. Keep the evidence, verification method, and relevant scope and freshness with the fact.
+- **Fail:** Record what the check ruled out. A failed check refutes the assumption only if it actually tested and contradicted that claim.
+- **Inconclusive:** Leave the assumption open if the check was unavailable, timed out, or did not cover the claim.
+
+Verified does not mean certain. A verifier can be incomplete, check a proxy, or be gamed. An API accepting a request, for example, does not verify that the intended state changed. Where consequences justify it, prefer a check the proposing agent cannot alter, or confirm through a separate source. If the evidence later goes stale or is overturned, revisit decisions that depended on it.
+
 ## Use the distinction at decision time
 
 - **Record what mattered.** For consequential decisions, cite the few facts and assumptions that would change the decision if they were wrong. Keep references through handoffs and compaction rather than letting a summary erase the distinction.
 - **Match the evidence to the consequence.** A reversible step can proceed on a stated assumption within its risk and authority limits. Verify a premise that could make an irreversible step wrong, or hold and ask. Evidence about the world does not itself grant permission to act.
-- **Revisit decisions when their basis changes.** An assumption becomes a fact only when evidence supports the same claim at the required standard. If evidence expires, conflicts, or is corrected, preserve the earlier record and flag dependent decisions or queued actions for recheck. A failed lookup or an unavailable verifier establishes no new fact about the underlying claim.
+- **Revisit decisions when their basis changes.** Preserve earlier records and flag decisions or queued actions for recheck when the underlying evidence expires, conflicts, or is corrected.
 
 ## Two uses of the same pattern
 
@@ -22,4 +32,4 @@ A statement can be a fact about a report without being a fact about the world: �
 
 ## First study
 
-Compare free-form shared notes with explicit fact and assumption records on the same multi-agent task. Inject a stale fact, a plausible unsupported premise, a correction during a handoff, and a verifier outage. Check whether the team can keep exploring, avoid acting on a premise that no longer holds, and explain which evidence actually supported its decisions. Measure verified outcomes, rework, and the cost of unnecessary checks.
+Compare free-form shared notes with explicit fact and assumption records on the same multi-agent task. Inject a stale fact, a plausible unsupported premise, a correction during a handoff, a passing check for the wrong claim, and a verifier outage. Check whether the team can keep exploring, avoid acting on a premise that no longer holds, and explain which evidence actually supported its decisions. Measure verified outcomes, rework, and the cost of unnecessary checks.
