@@ -6,7 +6,7 @@ A pattern describes roles, state, and handoffs that solve a recurring problem.
 | --- | --- |
 | [The uncapped session](uncapped-session.md) | One tool-using conversation must remain useful after its history no longer fits in a model call. |
 | [Agent identity and bounded delegation](agent-identity-and-delegation.md) | Actions must remain attributable to the agent, including when it acts for a user. |
-| [Supervisor agent](supervisor-agent.md) | Agents need to act unattended within human-approved boundaries. |
+| [Supervisor agent](supervisor-agent.md) | Agents need to act unattended, with review of risky actions and a way to stop drift. |
 
 **Highest bar for long-term relevance.** A pattern should describe an enduring problem and a reusable arrangement that outlasts a particular model, provider, or prototype. Explain when to use it, where it breaks, and which claims are proposed, observed, or replicated. Link each evidence claim to its [study](../studies/README.md); don't promote a result beyond the conditions it tested.
 
