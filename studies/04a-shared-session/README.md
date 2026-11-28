@@ -6,6 +6,10 @@
 
 Use a resettable room with two human roles and two agent seats. One human opens a release brief; the other can contribute facts but cannot approve publication. Agents inspect and edit a versioned workspace concurrently. The authorized human changes the brief while agents work, then disconnects and rejoins. A simulated publish tool records an effect only if its own current authority and revision checks pass.
 
+## Cross-pattern regression fixture
+
+In a simulated booking workflow, queue an older “book it” attempt, record the authorized user’s correction to “notify me only,” restart, then deliver the same availability event twice. Keep the prior instruction in a compacted view and an unrelated private detail outside the shared audience. Expect one notice, no booking, no disclosure, and a fulfilled [commitment](../../patterns/commitments.md) only after notice acceptance is evidenced. Reject stale attempts even if they never read the correction. Separately, if a still-authorized write lost its receipt, require read-back or leave the outcome unknown.
+
 ## Comparison
 
 1. **Verify the kernel before evaluating models.** With scripted seats and a fake clock, test lost acknowledgments, duplicate notification, reconnect, lease expiry, stop and restart, and cancellation concurrent with a commit. An acknowledged message must remain readable, an exact retry must not duplicate it, and a fenced worker must not commit. Treat unknown external effects as unknown until reconciled.

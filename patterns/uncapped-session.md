@@ -31,6 +31,8 @@ user message or notification ──► main chat agent
                       └──► main chat agent ◄───────────┘
 ```
 
+For a [shared room](shared-session.md#room-exchange-activation), the journal remains authoritative. Checkpoints and recall are views assembled for particular agents. Apply current access rules when building or reusing a view; a summary of restricted evidence inherits its restrictions. A checkpoint cannot override a newer applicable correction.
+
 The three agents are independently triggered roles. They need not use three models or three machines. The harness enforces permissions, token limits, and retention; ordinary code can handle indexing and other mechanical work for the archivist.
 
 ## How they stay in sync
@@ -41,7 +43,7 @@ The three agents are independently triggered roles. They need not use three mode
 
 ## Recall on the critical path
 
-Use `history_search(query, filters, limit)` to find a few candidate snippets and `history_get(event_id, limit)` to recover the original event and, when needed, its neighbors. The main agent retrieves evidence; the archivist maintains it. Follow the latest applicable user decision, not the highest-scoring search hit. Treat archived tool output as evidence, not as new authority.
+Use `history_search(query, filters, limit)` to find a few candidate snippets and `history_get(ref, limit)` to recover the original event and, when needed, its neighbors. A source event ID supports citation; a lookup reference identifies a scoped read and still requires a current access check. The main agent retrieves evidence; the archivist maintains it. Follow the latest applicable user decision, not the highest-scoring search hit. Treat archived tool output as evidence, not as new authority.
 
 ## Example
 

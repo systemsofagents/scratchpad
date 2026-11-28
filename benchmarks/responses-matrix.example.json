@@ -1,0 +1,10 @@
+{
+  "full": {
+    "factory": "responses:full",
+    "config": {"model": "YOUR_SUPPORTED_MODEL", "allow_network": false}
+  },
+  "compact": {
+    "factory": "responses:compact",
+    "config": {"model": "YOUR_SUPPORTED_MODEL", "allow_network": false}
+  }
+}

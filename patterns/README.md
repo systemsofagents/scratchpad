@@ -15,3 +15,17 @@ A pattern describes roles, state, and handoffs that solve a recurring problem.
 **Highest bar for long-term relevance.** A pattern should describe an enduring problem and a reusable arrangement that outlasts a particular model, provider, or prototype. Explain when to use it, where it breaks, and which claims are proposed, observed, or replicated. Link each evidence claim to its [study](../studies/README.md); don't promote a result beyond the conditions it tested.
 
 Link to specs and prototypes for implementation details.
+
+## Test index
+
+| Pattern | First proposed check |
+| --- | --- |
+| Uncapped Session | [Compaction](../studies/01a-effective-context/README.md) and [archive recall](../studies/01b-archive-recall/README.md), tested separately. |
+| Shared Session | [Scripted delivery, visibility, freshness, and correction faults](../studies/04a-shared-session/README.md). |
+| Bounded Delegation | [Attribution, revocation, and the standing mask](agent-identity-and-delegation.md#first-study). |
+| Supervisor Agent | [Approval friction, drift, and outbound disclosure](supervisor-agent.md#first-study). |
+| Attention Feed | [Timely outcomes versus activation cost](attention-feed.md#first-study). |
+| Commitments | [Follow-through across restarts, corrections, and missing receipts](commitments.md#first-study). |
+| Facts and Assumptions | [Acting on current evidence under ambiguous checks](facts-and-assumptions.md#first-study). |
+
+See the [evidence index](../studies/README.md#evidence-so-far) for checks that have actually run.

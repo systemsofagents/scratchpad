@@ -1,4 +1,4 @@
-# Benchmarks: the uncapped session
+# Benchmarks
 
 Use the same agent for transcript recall, repeated compaction, and live tasks. The runner supplies inputs, paired cases, timing, and scoring. Swap activation and compaction independently.
 
@@ -8,11 +8,12 @@ Keep tasks, environment semantics, scoring, and agent interfaces stable across m
 
 ## Five-minute start
 
-From this directory, with Python 3.11+. No install, model key, or download:
+From this directory. Check that the selected interpreter is Python 3.11 or newer (on macOS it may be named `python3.12` or similar). No install, model key, or download:
 
 ```sh
-python -B -m unittest -v
-python runner.py session --cut-after 3 --cut-after 6 --cut-after 9
+python3 --version
+python3 -B -m unittest -v
+python3 runner.py session --cut-after 3 --cut-after 6 --cut-after 9
 ```
 
 Three toy workspaces each require the latest instruction, an exact flag from an older tool result, then a receipt from the resulting action. Full history and archive recall should finish all three. A two-entry tail should abstain. These are tests of the benchmark plumbing, **not model quality results**.
@@ -72,7 +73,7 @@ For LongMemEval, pass the exported JSONL and the exact input dataset to upstream
 
 ### Server-side OpenAI compaction
 
-Run two same-model arms with `responses:full` and `responses:compact` factories in your matrix, each with `{"model":"YOUR_SUPPORTED_MODEL","allow_network":true}`. Force comparable cuts, e.g.:
+Copy [responses-matrix.example.json](responses-matrix.example.json) to `responses-matrix.json`. Set the same supported model in both arms; set `allow_network` to `true` in both only when you intend to make live calls. Set `OPENAI_API_KEY` in the environment. Force comparable cuts, e.g.:
 
 ```sh
 python runner.py session --matrix responses-matrix.json --cut-after 3 --cut-after 6 --cut-after 9
@@ -133,6 +134,10 @@ For a new benchmark, expose `cases(path, limit, seed)` and `grade(case, turns, w
 - `world`: a factory returning a fresh environment with `start() -> Request`, `step(answer) -> (list[Event], Request | None)`, and optional `close()`. Put task-specific tools and the grader in that environment, not the runner. Keep checkpoint reconstruction identical across arms.
 
 The built-in JSONL `replay` adapter accepts the first two formats and `gold` answers in activation order. Keep gold and evidence labels outside event text. See [datasets_builtin.py](datasets_builtin.py) for a runnable closed-loop example.
+
+## Before a paid study
+
+The runner is scaffolding, not yet a complete study-receipt system. Before reporting outcomes, save the exact harness, model/provider, dataset and grader versions with the config and seed. Separate budget or transport failures from invalid fixtures, and preserve partial cases and denominators. The current runner can abort a matrix on a failed episode; do not report a surviving subset as a full result. See the [study standard](../studies/README.md#standard-for-a-result).
 
 ## What to compare
 

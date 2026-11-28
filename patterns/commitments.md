@@ -11,7 +11,7 @@ The record is separate from a chat summary or the turn that created it. A [share
 ## Have the harness drive follow-through
 
 1. **Wake the right owner.** Persist the next check, dependency, or deadline. Start an agent attempt when due; notify a human only when they need to act or decide. Keep work visible when it's blocked, overdue, or waiting on someone.
-2. **Act on the current version.** A correction or cancellation invalidates queued work that no longer fits. Attempts can expire or restart without losing the promise. Recheck current [authority](agent-identity-and-delegation.md) before any effect. A commitment does not grant permission.
+2. **Act on the current version.** A correction or cancellation invalidates queued work that no longer fits. The commitment ID survives; each [execution attempt](../CONCEPTS.md#activation) has its own ID. A replaced attempt may not post a result or initiate a new external action. Recheck current [authority](agent-identity-and-delegation.md) before any effect. A commitment does not grant permission.
 3. **Resolve with evidence.** Close as fulfilled when there is a receipt, a verified result, or an explicit acknowledgment appropriate to the work. Track cancellation and failure separately. If an external write times out, reconcile before retrying or claiming success. An unavailable connector leaves the commitment open or blocked, with a next check or an escalation.
 
 Use a commitment when someone is counting on follow-through. Routine conversational requests that finish in one turn need no separate record.

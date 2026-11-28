@@ -4,7 +4,7 @@
 
 [Research track](../../notes/01-uncapped-session.md) · [Uncapped session pattern](../../patterns/uncapped-session.md) · [Benchmark runner](../../benchmarks/README.md)
 
-Freeze 01A’s compaction policy and workload. Compare stock handoff without recall, structured handoff without recall, and the same structured handoff with bounded search and exact reads. The last pair isolates retrieval.
+Freeze the workload and compactor selected in [01A](../01a-effective-context/README.md). The primary comparison is the same compaction policy **with and without bounded recall**. A diagnostic arm that receives the exact source evidence estimates how much failure is due to discovery rather than interpretation. Compare a different compactor separately.
 
 Use an old decision superseded by a later correction. After both leave working context, require the agent to act and cite the original. Vary age, update count, and distance from the correction.
 
@@ -14,12 +14,12 @@ Store a timeline with stable IDs, ordering, branch ancestry, authorship, and rec
 
 Begin with the two read-only tools already sketched in the [session context spec](../../specs/pi-session-context.md):
 
-- **`history_search(query, after?, before?, limit?, cursor?)`** returns short excerpts, stable entry IDs, source/role and recorded time. The harness binds branch scope, pages results, and bounds result size. Use the optional date range only when it follows from the request; if a narrow search is empty, relax it or try alternate terms.
-- **`history_get(entry_id, before?, after?, max_tokens?)`** opens the original entry plus bounded neighbors or the corresponding tool exchange. Return source IDs, provenance, and explicit truncation. A search hit is a lead, not authority to act. Find the correction or effective state before using an old decision; cite the original rather than the snippet.
+- **`history_search(query, after?, before?, limit?, cursor?)`** returns short excerpts, citeable source event IDs, scoped lookup handles, source/role and recorded time. The harness binds branch scope, pages results, and bounds result size. Use the optional date range only when it follows from the request; if a narrow search is empty, relax it or try alternate terms.
+- **`history_get(ref, before?, after?, max_tokens?)`** opens the original entry plus bounded neighbors or the corresponding tool exchange. A source ID is for citation, not access. Resolve the scoped handle and recheck current access on every read. Return source IDs, provenance, and explicit truncation. A search hit is a lead, not authority to act. Find the correction or effective state before using an old decision; cite the original rather than the snippet.
 
 ### What to test
 
-- **Need vs. discovery vs. use:** hold the compactor constant and compare no recall, autonomous search/open, and oracle-provided original evidence. Log whether the agent recognized the gap, located the right episode, opened the original, and used it correctly. A good search score cannot compensate for not searching or for applying obsolete information.
+- **Need vs. discovery vs. use:** use the primary pair and the diagnostic arm above. Log whether the agent recognized the gap, located the right episode, opened the original, and used it correctly. A good search score cannot compensate for not searching or for applying obsolete information.
 - **Historical vs. current truth:** use the same interleaved episode to ask what was agreed at the time, what changed, and what should be done now. Include unrelated episodes with near-identical wording, delayed corrections, and unanswerable controls. Score original evidence coverage, action correctness, stale-action and abstention errors, retrieved tokens, tool calls and latency.
 - **Add structure only to solve a measured miss:** lexical/time-filtered search is the baseline. Compare semantic or hybrid search when paraphrases are missed; expand around turns when an isolated hit drops the governing constraint; try event-time or explicit supersession index when temporal reasoning fails. Keep the original timeline as the source for all variants.
 

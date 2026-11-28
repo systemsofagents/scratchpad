@@ -1,29 +1,38 @@
 # Systems of Agents
 
-How do we assemble agents that do useful work reliably over weeks and months? A personal agent should act on last month's correction without being reminded. Agents sharing a workspace should pick up each other's work without overwriting it. A research system should make steady, verified progress under a budget.
+How do we assemble agents that do useful work reliably over weeks and months? A personal agent should honor last month's correction. A group should make progress without overwriting each other's work. A research swarm should turn many attempts into results someone else can verify.
 
-We start with the basics: what triggers work, which state survives, who can change it, and how we know the work is done. Design can enforce a file permission. Only an experiment can tell us whether an agent notices a missing decision, finds the right evidence, and acts on it.
+This repository is a public research notebook and the foundation for a book-length synthesis. It separates reusable designs from proposed experiments and measured results. The current catalog is a set of hypotheses, not a claim that the systems work in production.
 
-## How we learn
+## Start with the system you want to build
 
-1. **Make the job concrete.** Use realistic tasks with checkable outcomes, including interruptions, corrections, and failed tool calls.
-2. **Isolate one change.** Start with the simplest baseline. Hold the task, tools, and budget fixed; swap one component or model at a time. Compare tuned systems separately when choosing what to deploy.
-3. **Measure reliability over time.** Track verified outcomes, repeated failures, recovery, cost, and latency. Use traces to explain what changed. Record negative results and rerun the same tasks when a model changes.
-
-The goal is a catalog of patterns grounded in evidence and runnable environments where a new model can be tested on the same work.
-
-## Start here
-
-| Track | What belongs there |
+| If you want to build… | Start here |
 | --- | --- |
-| [Patterns](patterns/README.md) | Reusable designs, their trade-offs, and where they fail. The highest bar for long-term relevance. Start with [the uncapped session](patterns/uncapped-session.md). |
-| [Studies](studies/README.md) | Questions, controlled experiments, and results. The most room for churn; preserve the record of each run. |
-| [Benchmarks](benchmarks/README.md) | Runnable tasks and graders that stay comparable across months and model releases. Start with the offline smoke test. |
+| **A personal agent** that notices changes and follows through | [Attention Feed](patterns/attention-feed.md) → [Uncapped Session](patterns/uncapped-session.md) → [Commitments](patterns/commitments.md) |
+| **A room for people and agents** with shared work and bounded authority | [Shared Session](patterns/shared-session.md) → [Identity and Delegation](patterns/agent-identity-and-delegation.md) → [Supervisor Agent](patterns/supervisor-agent.md) |
+| **A research swarm** that accumulates verified progress | [Facts and Assumptions](patterns/facts-and-assumptions.md) → [Shared Session](patterns/shared-session.md) → [Guided Search at Equal Spend](studies/03a-guided-search/README.md) |
 
-## Research tracks
+New to the terminology? Start with [Concepts](CONCEPTS.md). To see the boundaries meet, read the [proposed booking correction fixture](studies/04a-shared-session/README.md#cross-pattern-regression-fixture).
 
-- **[Uncapped sessions](notes/01-uncapped-session.md):** First test [what repeated compaction preserves](studies/01a-effective-context/README.md), then hold compaction fixed and test [what archive recall recovers](studies/01b-archive-recall/README.md). Both studies are planned.
-- **[Shared filesystems](notes/02-shared-filesystem.md):** Test continuity and access boundaries when people and agents share durable files.
-- **[Search and hill climbing](notes/03-search-and-hill-climbing.md):** Test whether search improves delivery within a task and whether measured changes improve the system across tasks.
+## What we have checked
 
-[Concepts](CONCEPTS.md) · [Explainers](explainers/README.md) · [Specs](specs/) · [Prototypes](prototypes/) · [Website](https://systemsofagents.org/)
+The no-key benchmark fixture demonstrates the runner, not model quality. A pinned Pi prototype recovered an OpenAI-compacted session across two separate processes; that checks one restart path, not how well repeated compaction preserves work. Ambion gives an implementation precedent for shared rooms, not an outcome study. The [evidence index](studies/README.md#evidence-so-far) records the checks and limits.
+
+Try the offline fixture from the repository root with Python 3.11 or newer:
+
+```sh
+python3 --version
+cd benchmarks
+python3 runner.py session --cut-after 3 --cut-after 6 --cut-after 9
+```
+
+## How the work is organized
+
+- [**Patterns**](patterns/README.md) describe stable responsibilities, handoffs, and boundaries. They have the highest bar for long-term relevance.
+- [**Studies**](studies/README.md) test one claim against a baseline and preserve results, including failures and null results.
+- [**Benchmarks**](benchmarks/README.md) give us repeatable tasks and graders to rerun as models change.
+- [**Explainers**](explainers/README.md), [**specs**](specs/), and [**prototypes**](prototypes/) separate how something works today, what we want to design, and what we can run.
+
+Start with a task whose outcome can be checked. Hold the workload, tools, and budget fixed while changing one part of the system. Measure verified outcomes, recovery, cost, and latency. Rerun the same fixtures as models change. The [research and writing plan](ROADMAP.md) shows how those results feed the book.
+
+[Website](https://systemsofagents.org/) · [Code license](LICENSE)

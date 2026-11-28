@@ -124,7 +124,7 @@ Migration: existing sessions default to `native` with no backfill and no rewritt
 
 ## 6. Experiment and ship criteria
 
-Use the same scripted transcript, corrections, final questions, model and token ceilings across arms. Include a source fact that was compacted, a later contradiction, overlapping tool results, a giant tool result and a fork with private evidence. Run A: matched-budget suffix; B: stock Pi; C: source-linked brief at the same legal cut; D: C with search/get; E: explicit OpenAI window with the same tools. Evaluate automatic mode separately because the provider chooses the boundary. Also run a storage cross-product on unchanged policies; swapping database must not change selected facts. Match budgets, not transcript lengths; report total billed tokens including extra summarization, retrieval round trips and failures.
+The [compaction study](../studies/01a-effective-context/README.md) and [archive recall study](../studies/01b-archive-recall/README.md) own the outcome comparisons. This table covers engineering acceptance. Treat provider-selected automatic compaction separately from a standalone call with a specified cut.
 
 | Gate | Test and acceptance |
 |---|---|
@@ -134,7 +134,7 @@ Use the same scripted transcript, corrections, final questions, model and token 
 | Isolation and storage | Test parent/child/sibling, same IDs across tenants, guessed references, revoked access between search and get, purge and stale indexes. Zero forbidden fragments in prompts, recall or logs. Run [upstream storage conformance][storage-doc] plus reopen, partial refusal and lost-receipt tests before enabling any new backend. |
 | Value | Blind-score final decisions, exact-source recall, stale-action rate and work repeated; track input/output/compaction tokens, cache hits, retrieved bytes and calls, p50/p95 latency, cost per successful task and fallback rate. Pass safety/integrity gates first. Prefer native Pi unless a more complex arm improves task success or cost at comparable recall across repeated runs. |
 
-**First useful PR:** add the fake-provider retrieval fixture to the existing experiment; keep Pi's cut and SQLite fixed. **Next:** replay the identical transcript through a custom-cut brief and capture the final request shape. **Only then:** test a real explicit OpenAI window in an allowlisted project. The open empirical question is whether preserving opaque provider state adds enough value beyond a good brief plus evidence access to justify a provider-specific recovery path.
+**Current implementation evidence:** The [prototype](../prototypes/pi-session-context/README.md) exercises native Pi compaction with scripted output and demonstrates an automatic OpenAI window surviving a two-process SQLite restart using the existing adapter hooks. A separate fixture checks standalone window replacement offline; the benchmark adapter's standalone transport is mock-tested, not live-tested. See the [dated evidence index](../studies/README.md#evidence-so-far). The portable policy interface above and the full ship gates remain proposals.
 
 ### Source map
 

@@ -109,18 +109,7 @@ The examples demonstrate API boundaries, not a production masking scheme, retent
 
 ## 6. Move from a demo to an experiment
 
-For [Uncapped Session](../notes/01-uncapped-session.md), hold the same transcript, late correction and available tools fixed. Compare (A) raw suffix under a matched token budget, (B) Pi's default compaction, (C) a structured summary, and then (D) a structured summary plus bounded retrieval. The long chat is the user experience; the model requests underneath it remain bounded. Preserve the same ground truth and score verification separately from recall.
-
-| What to test | What would falsify the design |
-| --- | --- |
-| Reopen on the same storage and restore selected extensions | Tasks or the latest correction vanish; duplicate side effect on retry |
-| Compaction placement while a later correction arrives | Old task or permission reappears as if current; stale compaction wins |
-| One tool batch crossing an input or context cutoff | Orphaned tool result, missing call, or unsupported order |
-| Small- and large-window models with the same fixture | Request exceeds budget; same evidence disappears only on smaller model |
-| Projected or retrieved data after a visibility change | Raw or derived state crosses a conversation, tenant or access boundary |
-| Evidence versus assertion | A remembered claim is treated as a new verified tool result |
-
-Record retained decisions, stale-action errors, work repeated, tokens, request latency and ignored/late summaries; preserve the original event stream as the evaluator's evidence, not the agent's entire prompt. Later, the [Shared Filesystem](../notes/02-shared-filesystem.md) track can test when selected state should live outside the conversation and who may retrieve it.
+This tutorial demonstrates where to change storage, projection, and compaction. It does not measure how well any policy retains user intent. For controlled protocols, see [01A: effective context](../studies/01a-effective-context/README.md) and [01B: archive recall](../studies/01b-archive-recall/README.md). For the native compaction and provider restart checks, use the [runnable prototype](../prototypes/pi-session-context/README.md#runnable-compatibility-checks).
 
 ## 7. Separate the runtime, CLI and Cloudflare host
 
