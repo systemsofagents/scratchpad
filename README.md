@@ -21,7 +21,7 @@ Shared rooms, scoped authority, and evidence link the two.
 | **A room for people and agents** with shared work and bounded authority | [Shared Session](patterns/shared-session.md) → [Identity and Bounded Delegation](patterns/agent-identity-and-delegation.md) → [Oversight](patterns/supervisor-agent.md) |
 | **A research swarm** that accumulates verified progress | [Facts and Assumptions](patterns/facts-and-assumptions.md) → [Shared Session](patterns/shared-session.md) and [Commitments](patterns/commitments.md) → [Oversight](patterns/supervisor-agent.md) |
 
-The [pattern catalog](patterns/README.md) groups the same designs by responsibility: direct the work, keep it alive, and bound authority and verify outcomes.
+The [pattern catalog](patterns/README.md) answers four questions: how work gets directed, how it continues across people and agents, who can act and how we check the result, and what warrants reaching a person.
 
 New to the terminology? Start with [Concepts](CONCEPTS.md). To see the boundaries meet, read the [proposed booking correction fixture](studies/04a-shared-session/README.md#cross-pattern-regression-fixture).
 
