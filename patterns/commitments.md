@@ -6,7 +6,7 @@
 
 Record the promised outcome, who accepted ownership, the source decision and current constraints, the next trigger or due time, and what would count as done. Give the record a stable ID. A proposal or an assignment is not yet an accepted commitment; a person can decline or renegotiate it. Changing the outcome or owner updates the same record without erasing the earlier decision.
 
-The record is separate from a chat summary or the turn that created it. A [shared session](shared-session.md) can surface the commitment to the group, and an [uncapped session](uncapped-session.md) can recover the original discussion. Neither needs to replay the conversation to know what's still open.
+The record is separate from a chat summary or the turn that created it. A [shared session](shared-session.md) can surface the commitment to the group, and an [uncapped session](uncapped-session.md) can recover the original discussion. Neither needs to replay the conversation to know what's still open. Use [facts and assumptions](facts-and-assumptions.md) to distinguish evidence that supports the work from premises that still need checking.
 
 ## Have the harness drive follow-through
 
