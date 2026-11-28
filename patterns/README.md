@@ -9,6 +9,7 @@ A pattern describes roles, state, and handoffs that solve a recurring problem.
 | [Supervisor agent](supervisor-agent.md) | Agents need to act unattended, with review of risky actions and a way to stop drift. |
 | [The shared session](shared-session.md) | People and agents need a durable room to coordinate work toward one goal. |
 | [Attention feed](attention-feed.md) | Time-sensitive events need a fast response without a full agent turn on every event. |
+| [Commitments](commitments.md) | Humans and agents need to carry accepted promises through to a verified resolution. |
 
 **Highest bar for long-term relevance.** A pattern should describe an enduring problem and a reusable arrangement that outlasts a particular model, provider, or prototype. Explain when to use it, where it breaks, and which claims are proposed, observed, or replicated. Link each evidence claim to its [study](../studies/README.md); don't promote a result beyond the conditions it tested.
 
