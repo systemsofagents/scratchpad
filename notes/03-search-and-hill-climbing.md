@@ -1,14 +1,10 @@
 # Track 03: Search and hill climbing
 
-Two questions: can guided search improve one task at equal spend, and can measured changes improve the system across tasks? The studies share the scorecard below.
+Can measured changes improve an agent system across tasks? The study uses the scorecard below.
 
 ## Separate proposing, judging, and verifying
 
 A proposer supplies a policy over possible next actions. If token log probabilities are available, they can help rank a constrained set of actions, but they measure the model's likelihood of an encoding, not the resulting trajectory's chance of success. Sampling or asking for structured candidates works without logits. A judge estimates the value of a partial path under a continuation policy and remaining budget. It can rank paths and decide where to spend more effort. A verifier measures the final outcome independently. [Tree of Thoughts](https://arxiv.org/abs/2305.10601) is a precedent for model-proposed branches and model-guided evaluation, not evidence that this search helps durable sessions.
-
-## Experiment 03A: Does guided search improve delivery at equal spend?
-
-[Study 03A: Guided search at equal spend](../studies/03a-guided-search/README.md).
 
 ## Experiment 03B: Can a system improve steadily across tasks?
 
@@ -41,4 +37,4 @@ Use **repeatability** for variation across reruns under the same setup, **robust
 - **Empirical attainment** answers an operational question across independent outer runs. For example, what fraction produced at least one configuration meeting both a verified-success threshold and a latency limit? A two-objective attainment plot shows where a method reliably delivers a trade-off. With few outer runs, those fractions are coarse. [López-Ibáñez, Paquete, and Stützle](https://doi.org/10.1007/978-3-642-02538-9_9)
 
 
-Neither study has run.
+The study has not run.

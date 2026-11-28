@@ -10,7 +10,7 @@ This repository is a public research notebook and the foundation for a book-leng
 | --- | --- |
 | **A personal agent** that stays responsive and follows through | [Interaction Agent](patterns/interaction-agent.md) → [Feed](patterns/feed.md) → [Uncapped Session](patterns/uncapped-session.md) → [Commitments](patterns/commitments.md) |
 | **A room for people and agents** with shared work and bounded authority | [Shared Session](patterns/shared-session.md) → [Identity and Delegation](patterns/agent-identity-and-delegation.md) → [Supervisor Agent](patterns/supervisor-agent.md) |
-| **A research swarm** that accumulates verified progress | [Facts and Assumptions](patterns/facts-and-assumptions.md) → [Shared Session](patterns/shared-session.md) → [Guided Search at Equal Spend](studies/03a-guided-search/README.md) |
+| **A research swarm** that accumulates verified progress | [Facts and Assumptions](patterns/facts-and-assumptions.md) → [Shared Session](patterns/shared-session.md) |
 
 New to the terminology? Start with [Concepts](CONCEPTS.md). To see the boundaries meet, read the [proposed booking correction fixture](studies/04a-shared-session/README.md#cross-pattern-regression-fixture).
 
