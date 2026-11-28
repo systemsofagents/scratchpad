@@ -17,7 +17,7 @@ Start with [Concepts](CONCEPTS.md) for the vocabulary behind the experiments, or
 
 ## Patterns
 
-- [The uncapped session](patterns/uncapped-session.md): assemble a main agent, a compaction policy, and indexed durable history.
+- [The uncapped session](patterns/uncapped-session.md): coordinate a main chat agent, an asynchronous compactor, and an archivist.
 - [All patterns](patterns/README.md).
 
 ## Research tracks
