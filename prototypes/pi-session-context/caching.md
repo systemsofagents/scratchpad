@@ -1,6 +1,6 @@
 # Cache-aware context without a cache API in the policy
 
-**Decision:** Keep prompt caching out of the public context-policy API. A policy decides what evidence to send; the provider adapter decides how to mark reusable prefixes. The host reports observed cache usage separately from its local prefix comparison. No policy may retain revoked content, preserve stale instructions or exceed a context window to save a cache hit.
+**Decision:** The context policy chooses evidence. The provider adapter marks reusable prefixes. Measure cache hits from provider usage and never preserve stale or revoked content to improve reuse.
 
 The prefix is the part of the rendered prompt before its first difference from an earlier request. New user turns and on-demand tool results append; they should not rewrite a block near the front. An early edit or compaction can cost us reuse from the first changed token onward, but should leave a genuinely unchanged earlier prefix eligible. Compaction trades a possible one-time miss or rewrite for a smaller working window; caching reuses computation and does not increase that window. Neither is storage, authorization or a substitute for a recoverable transcript. If the window still fits, compact for cost only when savings on the expected remaining turns justify the compaction call, new writes and forgone reads.
 

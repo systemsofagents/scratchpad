@@ -1,10 +1,10 @@
 # Benchmarks: the uncapped session
 
-Run the **same agent implementation** against transcript recall, repeated compaction, or a live task. Swap the activation code and the compaction policy independently. The runner owns the clock, input stream, paired cases and scoring; your agent owns what enters working context, when to cut, and what to recover.
+Use the same agent for transcript recall, repeated compaction, and live tasks. The runner supplies inputs, paired cases, timing, and scoring. Swap activation and compaction independently.
 
 ## Stability contract
 
-Benchmarks should remain reusable across months and model releases. Keep task inputs, environment behavior, scoring rules, and the agent interface stable enough to rerun a published study. Pin scenario, dataset, adapter, and grader versions in each run. Treat changes that affect comparability as a new benchmark version, retain the old version or its reproducible revision, and document what changed. Model-specific tuning belongs in study configurations, not in shared scoring. Keep an offline smoke path; publish measured claims in [Studies](../studies/README.md).
+Keep tasks, environment semantics, scoring, and agent interfaces stable across model releases. Pin scenario, data, adapter, and grader versions. Version any change that breaks comparisons and keep the previous revision runnable. Put model-specific tuning in study configs; keep an offline smoke test.
 
 ## Five-minute start
 
@@ -78,7 +78,7 @@ Run two same-model arms with `responses:full` and `responses:compact` factories 
 python runner.py session --matrix responses-matrix.json --cut-after 3 --cut-after 6 --cut-after 9
 ```
 
-The second arm uses the real [standalone Responses compaction endpoint](https://developers.openai.com/api/docs/guides/compaction), then replays the entire returned window in order. It does not compare opaque state to an invented summary. Both arms render history identically; the only difference is whether they execute cuts. The transport is contract-tested with a mock, not live-tested here. Automatic Responses compaction uses a different trigger contract; see the [existing canary](../prototypes/pi-session-context/README.md#two-runnable-compatibility-checks). These example readers use an answer/action string interface, not provider tool-calling or Pi's live model provider.
+The second arm uses the real [standalone Responses compaction endpoint](https://developers.openai.com/api/docs/guides/compaction), then replays the entire returned window in order. It does not compare opaque state to an invented summary. Both arms render history identically; the only difference is whether they execute cuts. The transport is contract-tested with a mock, not live-tested here. Automatic Responses compaction uses a different trigger contract; see the [existing canary](../prototypes/pi-session-context/README.md#runnable-compatibility-checks). These example readers use an answer/action string interface, not provider tool-calling or Pi's live model provider.
 
 ### MemoryArena math and physics
 

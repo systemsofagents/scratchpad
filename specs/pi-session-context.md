@@ -2,7 +2,7 @@
 
 **Status:** Proposed experiment, not an implemented Pi API. **Baseline:** Pi Durable 1.6.0 at [`d4760131`][pin]; OpenAI Responses documentation checked 2026-11-24.
 
-**Decision.** Keep Pi's `Storage` as the only write authority for a session. Add one policy at the point where a generation chooses its bounded model input. A policy may use Pi's projection, replace a closed prefix with a source-linked brief, or resume a provider-native window. Give the agent two read-only tools to recover omitted evidence. An OpenAI continuation is a transport artifact, not a summary string, a transcript or a new permission.
+**Decision:** Keep Pi’s `Storage` as the session write authority. Add one generation policy that selects native context, a source-linked brief, or a provider-native window. Expose two scoped recall tools. Keep opaque wire artifacts separate from the transcript and from authorization.
 
 **Build in this order:** test native Pi plus bounded recall without a fork; add a selectable prefix and a final budget check; implement explicit OpenAI compaction on stateless input arrays; only then capture automatic in-stream compaction. A second storage backend, semantic search and cross-session memory are not prerequisites.
 

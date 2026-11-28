@@ -1,10 +1,10 @@
 # The uncapped session
 
-**Intent:** Keep one tool-using conversation useful over time without asking the user to start over or repeat decisions, even though every model call has a finite context window.
+**Status: proposed.** Keep a tool-using conversation useful after its transcript no longer fits in one model call. A summary keeps work moving; a searchable archive lets the agent recover exact evidence.
 
 ## The problem
 
-A main chat can keep growing across activations: user messages, scheduled work, and handoffs. Files may still be on disk, but the reason a user rejected an approach, or the exact correction they made last week, might exist only in the conversation. Replaying the whole transcript eventually stops fitting. Summarizing it indefinitely loses details the system may not know it needs until later.
+A long-lived chat must retain decisions, corrections, and unfinished work across messages, scheduled wakes, and handoffs. Full replay eventually stops fitting; repeated summaries cannot preserve every detail that may later matter.
 
 ## The assembly
 
@@ -49,10 +49,7 @@ Early in a long chat, the user approves sending a report automatically. A week l
 
 ## What to test
 
-- **Compaction alone:** compare full history with a smaller working window and repeated cuts, with retrieval disabled. Measure task success and instruction-following separately, alongside cost and latency.
-- **Recall separately:** fix the compaction policy and compare with and without archival lookup. Measure whether the agent notices it needs old evidence, retrieves the right event, and applies the latest applicable correction.
-- **Coordination:** measure how often asynchronous compaction avoids a blocking cut and what it does to tail latency. Inject a new turn and a history revision during compaction: keep the new turn and reject any checkpoint that covers invalidated history.
-- **Archive maintenance:** restart during indexing, catch up without duplicate events, and verify that existing pointers still resolve. Check that retention and access changes are respected by lookup and the index.
+Test [compaction without recall](../studies/01a-effective-context/README.md) before [testing archival recall with a fixed compactor](../studies/01b-archive-recall/README.md). For coordination, inject new turns and edits during compaction and measure how often a blocking cut is avoided. Restart indexing and verify pointers, catch-up, permissions, and retention.
 
 **Limit:** “Uncapped” describes the logical session, not infinite storage, perfect memory, or a promise the model uses every archived fact. Retention, model context, and per-activation retrieval are independently bounded.
 

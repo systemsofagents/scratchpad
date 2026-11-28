@@ -1,6 +1,6 @@
 # Pi Durable session lifecycle
 
-**Recommendation: use the existing fork API for a logical trim today. Pursue deletion first as a storage lifecycle API, not a context operation.** This note is based on Pi Durable 1.6.0 and the upstream [storage and transcript spec](https://github.com/earendil-works/pi/blob/main/packages/durable/docs/spec.md).
+**Recommendation:** Fork at the desired boundary for logical trim. Propose physical deletion as a storage lifecycle API. Baseline: Pi Durable 1.6.0 and the upstream [storage and transcript spec](https://github.com/earendil-works/pi/blob/main/packages/durable/docs/spec.md).
 
 | Intent | API today | Storage effect |
 | --- | --- | --- |

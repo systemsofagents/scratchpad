@@ -16,7 +16,7 @@ This guide uses [Pi Durable 1.6.0][npm] and the upstream source at [`d4760131`][
 
 ## 1. Follow an input from disk to model
 
-Think in four layers, not one transcript:
+Pi Durable separates four layers:
 
 ```text
 client input

@@ -1,8 +1,6 @@
 # Track 03: Search and hill climbing
 
-**Role:** Research agenda. The scorecard below is shared across the linked studies.
-
-This track studies two ways to improve a system of agents. It can search for a better trajectory within one task, or learn across tasks which changes to its own configuration lead to better outcomes. It complements [Track 01: The uncapped session](01-uncapped-session.md). Within a task, does judge-guided search return a better verified result for the same spend? Across tasks, does changing the agent system improve the next session, including its difficult cases? A session can answer the first question. The second requires repeated, independent runs of the system-improvement process and evaluation on tasks held out from that process.
+Two questions: can guided search improve one task at equal spend, and can measured changes improve the system across tasks? The studies share the scorecard below.
 
 ## Separate proposing, judging, and verifying
 
@@ -10,11 +8,11 @@ A proposer supplies a policy over possible next actions. If token log probabilit
 
 ## Experiment 03A: Does guided search improve delivery at equal spend?
 
-[Study 03A: Guided search at equal spend](../studies/03a-guided-search/README.md) owns the protocol, configurations, and results for this question.
+[Study 03A: Guided search at equal spend](../studies/03a-guided-search/README.md).
 
 ## Experiment 03B: Can a system improve steadily across tasks?
 
-[Study 03B: Hill climbing across tasks](../studies/03b-system-hill-climbing/README.md) owns the protocol, configurations, and results for this question.
+[Study 03B: Hill climbing across tasks](../studies/03b-system-hill-climbing/README.md).
 
 ## Starter scorecard
 
@@ -42,4 +40,5 @@ Use **repeatability** for variation across reruns under the same setup, **robust
 - **Hypervolume** summarizes how much objective space a set of configurations dominates relative to a fixed reference point. Use it to compare whole sets at equal outer-loop spend, with identical units and a predeclared reference point. Its ranking can depend on that point, and its scalar value hides where a gain occurred. [Ishibuchi et al.](https://pubmed.ncbi.nlm.nih.gov/29786458/)
 - **Empirical attainment** answers an operational question across independent outer runs. For example, what fraction produced at least one configuration meeting both a verified-success threshold and a latency limit? A two-objective attainment plot shows where a method reliably delivers a trade-off. With few outer runs, those fractions are coarse. [López-Ibáñez, Paquete, and Stützle](https://doi.org/10.1007/978-3-642-02538-9_9)
 
-For the first evaluation, the decision is whether guided search improves **verified returned success at equal spend**, with repeatability, severe failures, and perturbation loss visible beside it. The outer-loop comparison then tests whether hill climbing can improve that same held-out result more efficiently than random configuration search. No experiments have been run.
+
+Neither study has run.

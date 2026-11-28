@@ -20,9 +20,9 @@ Use paired histories with the same event count and governing correction, but add
 
 Predefine a quality margin for task success and for correct actions on user constraints. Compare paired tasks and repeat enough runs to report uncertainty. Do not treat non-significance as equivalence. Score both endpoints separately. Probe whether the agent follows the latest correction, carries unresolved decisions forward, preserves prohibited actions as constraints, and avoids repeating settled work. Measure at each pre/post-cut checkpoint and after several more turns. Report failures and invalid submissions, not only scores on completed runs.
 
-Track peak actual context, cumulative unique history, cached and uncached input, compaction calls, token cost, and median and tail wall-clock latency. An operational definition of **effective context** is the longest equivalent amount of raw history that stays within the prespecified quality margin on both endpoints.
+Record peak rendered context, cumulative history, cache usage, compaction calls, cost, and median/p95 latency. Estimate effective context as the longest raw history whose compacted run stays within both quality margins.
 
-First run **1M full-history vs. 250K compacted**. Then sweep **125K / 250K / 500K** thresholds on the same workload. Separately predefine **0 / 1 / 2 / 4 / 8** cuts at matched milestones to distinguish cycle count from task length. Record summary and tail sizes, token counters, cut placement, and the actual cycle count. Hold the policy constant for the threshold sweep. Compare structured checkpoints and provider-native compaction only after establishing the rolling-summary baseline.
+Run **~1M full history vs. 250K compacted** first. Then sweep **125K / 250K / 500K** with the policy fixed. Separately vary **0 / 1 / 2 / 4 / 8** cuts at matched milestones to distinguish cycle count from task length. Log actual cut counts, boundaries, summary and tail sizes. Compare structured or native alternatives after the rolling-summary baseline.
 
 ### Closest prior work
 
@@ -32,4 +32,4 @@ First run **1M full-history vs. 250K compacted**. Then sweep **125K / 250K / 500
 - [CompAct-Bench](https://arxiv.org/html/2611.25673): tests one cut at a time from a fixed environment snapshot with a matched action limit. Useful failure categories include lost progress, repeated work and mistaking tentative information for settled evidence. It is not a repeated-cycle benchmark.
 - [ACON](https://proceedings.mlr.press/v306/kang26b.html) provides an optimized compression baseline for past interactions and incoming tool observations; it is not a direct test of effective context across repeated Pi compactions.
 
-The closest evidence suggests small working windows can preserve some outcomes even when instruction-following deteriorates. None of these studies is the exact same-model, same-workload 1M-versus-250K comparison with archive access disabled. A one-shot compression score or long-context retrieval score does not answer the repeated-cycle question.
+Prior work motivates scoring task success and instruction-following separately. None runs this exact paired comparison with archive access disabled.

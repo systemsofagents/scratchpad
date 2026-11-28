@@ -7,7 +7,7 @@ npm run demo
 npm test
 ```
 
-The demo sends a large fixture through a baseline and a compacted plan, shows what left context and why, then retrieves the exact omitted flag from the original evidence. It shows the cache prefix changing on compaction and remaining stable on the next append. The byte counts are fixture limits, **not model tokens**; actual provider cache hits are unknown.
+The demo compares full and compacted context, then recovers an omitted flag. It shows prefix changes, not provider cache hits. Fixture budgets are in bytes.
 
 ## The API you would write
 

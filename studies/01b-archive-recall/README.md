@@ -4,13 +4,13 @@
 
 [Research track](../../notes/01-uncapped-session.md) · [Uncapped session pattern](../../patterns/uncapped-session.md) · [Benchmark runner](../../benchmarks/README.md)
 
-Once a compaction policy is fixed, vary the archive system separately. Run the same tasks with recall disabled, structured handoff without recall, and that same structured handoff with bounded history-search and exact-entry retrieval. Use the matched handoff pair to isolate the contribution of retrieval. Keep archive access and scope explicit.
+Freeze 01A’s compaction policy and workload. Compare stock handoff without recall, structured handoff without recall, and the same structured handoff with bounded search and exact reads. The last pair isolates retrieval.
 
-Start with a fixture where an early fact matters later, a subsequent correction supersedes part of it, and the agent must act and cite evidence after the old turns are out of context. Vary age, number of updates, and distance from the correction. Score whether the agent recognizes the need to retrieve, finds the authoritative source, applies the current instruction, and avoids reviving stale data. Record retrieval cost and latency separately. Compare indexing and retrieval methods after the small fixture works.
+Use an old decision superseded by a later correction. After both leave working context, require the agent to act and cite the original. Vary age, update count, and distance from the correction.
 
 ### Start with evidence navigation, not another memory summary
 
-Treat the durable session as a streaming timeline, with a stable entry ID, session/branch scope, sequence number, authorship and recorded time for each event. A tool call and its result belong to the same exchange. Parent IDs and the branch head identify which path is visible. Maintain a chronological index and a rebuildable [SQLite FTS5](https://www.sqlite.org/fts5.html) index over original visible text. Derived search keys may improve discovery, but should never replace source entries. Apply branch and permission filters before scoring or returning results, and make access disappear on delete or trim. Distinguish when a statement was recorded from when it applied. Support explicit supersession links when available; don't infer that a later mention automatically overrides an earlier instruction.
+Store a timeline with stable IDs, ordering, branch ancestry, authorship, and recorded time. Keep tool calls and results together. Start with chronology and a rebuildable [SQLite FTS5](https://www.sqlite.org/fts5.html) text index. Enforce branch, permission, delete, and trim rules before scoring or returning hits. Keep source entries, distinguish record time from effective time, and preserve explicit supersession.
 
 Begin with the two read-only tools already sketched in the [session context spec](../../specs/pi-session-context.md):
 

@@ -1,56 +1,29 @@
 # Systems of Agents
 
-How do we organize people and agents to do useful work and make steady progress toward long-term objectives?
+How do we assemble agents that do useful work reliably over weeks and months? A personal agent should act on last month's correction without being reminded. Agents sharing a workspace should pick up each other's work without overwriting it. A research system should make steady, verified progress under a budget.
 
-A workspace can enforce which files an agent is allowed to open. Design alone cannot tell us whether the agent will notice that it needs an earlier correction, find it, and act on it. First principles tell us what we can guarantee and what is worth testing. For the rest, we need experiments.
+We start with the basics: what triggers work, which state survives, who can change it, and how we know the work is done. Design can enforce a file permission. Only an experiment can tell us whether an agent notices a missing decision, finds the right evidence, and acts on it.
 
-This project has two outputs: **design principles grounded in controlled studies** and **runnable reference environments** where practitioners can plug in a new model and see what changes on realistic tasks.
+## How we learn
 
-## Guiding principles
+1. **Make the job concrete.** Use realistic tasks with checkable outcomes, including interruptions, corrections, and failed tool calls.
+2. **Isolate one change.** Start with the simplest baseline. Hold the task, tools, and budget fixed; swap one component or model at a time. Compare tuned systems separately when choosing what to deploy.
+3. **Measure reliability over time.** Track verified outcomes, repeated failures, recovery, cost, and latency. Use traces to explain what changed. Record negative results and rerun the same tasks when a model changes.
 
-- **Study the whole system.** Include the tools, durable state, constraints, and ways people can steer the work.
-- **Separate explanation from deployment.** First swap models in the same harness at the same budget. Then tune the harness for each model and compare the systems you would actually deploy.
-- **Make behavior inspectable.** Pair verified outcomes, cost, and repeatability with replayable traces. Did the agent recover on its own, or did the user have to repeat the correction?
-- **Publish the limits of each finding.** State where a pattern helped, where it failed, and what to rerun when the model changes.
+The goal is a catalog of patterns grounded in evidence and runnable environments where a new model can be tested on the same work.
 
-- [Build from a pattern](patterns/README.md): durable designs and their limits.
-- [Read or reproduce a study](studies/README.md): protocols and evidence, including failures.
-- [Run a benchmark](benchmarks/README.md): shared tools to test another model or harness.
+## Start here
 
-[Concepts](CONCEPTS.md) defines the vocabulary used across all three.
-
-## Patterns
-
-- [The uncapped session](patterns/uncapped-session.md): coordinate a main chat agent, an asynchronous compactor, and an archivist.
-- [All patterns](patterns/README.md).
-
-## Studies
-
-- [01A: Effective context under repeated compaction](studies/01a-effective-context/README.md): planned full-history versus bounded-context comparison.
-- [01B: Recovering decisions from archived history](studies/01b-archive-recall/README.md): planned follow-up, varying recall with compaction held fixed.
-- [All studies and their status](studies/README.md).
-
-## Benchmarks
-
-- [Uncapped-session benchmark runner](benchmarks/README.md): paired compaction and memory experiments with interchangeable agent hooks, native Pi fixtures, and public dataset adapters.
+| Track | What belongs there |
+| --- | --- |
+| [Patterns](patterns/README.md) | Reusable designs, their trade-offs, and where they fail. The highest bar for long-term relevance. Start with [the uncapped session](patterns/uncapped-session.md). |
+| [Studies](studies/README.md) | Questions, controlled experiments, and results. The most room for churn; preserve the record of each run. |
+| [Benchmarks](benchmarks/README.md) | Runnable tasks and graders that stay comparable across months and model releases. Start with the offline smoke test. |
 
 ## Research tracks
 
-- [01 – The uncapped session](notes/01-uncapped-session.md): compaction, indexing, and corrections in long-lived sessions.
-- [02 – The shared filesystem](notes/02-shared-filesystem.md): durable state, collaboration, and access controls.
-- [03 – Search and hill climbing](notes/03-search-and-hill-climbing.md): verified progress under a budget, reliability, and configuration search.
+- **[Uncapped sessions](notes/01-uncapped-session.md):** First test [what repeated compaction preserves](studies/01a-effective-context/README.md), then hold compaction fixed and test [what archive recall recovers](studies/01b-archive-recall/README.md). Both studies are planned.
+- **[Shared filesystems](notes/02-shared-filesystem.md):** Test continuity and access boundaries when people and agents share durable files.
+- **[Search and hill climbing](notes/03-search-and-hill-climbing.md):** Test whether search improves delivery within a task and whether measured changes improve the system across tasks.
 
-## Explainers
-
-- [Pi Durable sessions and context compaction](explainers/pi-durable-sessions.md): a progressive guide and runnable extension example.
-- [All explainers](explainers/README.md).
-
-## Specs
-
-- [Session storage and context policies for Pi Durable](specs/pi-session-context.md): proposed architecture for bounded model context, native compaction and scoped evidence recall.
-
-## Prototypes
-
-- [Pi session context](prototypes/pi-session-context/README.md): runnable local context and recall examples, a native Pi Durable integration check, and a mocked Responses stream fixture. See the [provider caching notes](prototypes/pi-session-context/caching.md).
-
-Research tracks are the agenda. Studies own the protocols and results; patterns link to the evidence without duplicating it. Website source lives in [systemsofagents/site](https://github.com/systemsofagents/site).
+[Concepts](CONCEPTS.md) · [Explainers](explainers/README.md) · [Specs](specs/) · [Prototypes](prototypes/) · [Website](https://systemsofagents.org/)
