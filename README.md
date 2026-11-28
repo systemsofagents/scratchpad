@@ -15,6 +15,11 @@ This project has two outputs: **design principles grounded in controlled studies
 
 Start with [Concepts](CONCEPTS.md) for the vocabulary behind the experiments, or try the [uncapped-session runner](benchmarks/README.md) for an early example of the measurement toolkit.
 
+## Patterns
+
+- [The uncapped session](patterns/uncapped-session.md): assemble a main agent, a compaction policy, and indexed durable history.
+- [All patterns](patterns/README.md).
+
 ## Research tracks
 
 - [01 – The uncapped session](notes/01-uncapped-session.md): compaction, indexing, and corrections in long-lived sessions.
@@ -38,4 +43,4 @@ Start with [Concepts](CONCEPTS.md) for the vocabulary behind the experiments, or
 
 - [Uncapped-session benchmark runner](benchmarks/README.md): paired compaction and memory experiments with interchangeable agent hooks, native Pi fixtures, and public dataset adapters.
 
-These notes describe proposed experiments, not findings. Website source lives in [systemsofagents/site](https://github.com/systemsofagents/site).
+Patterns describe system designs. Research track notes distinguish proposed experiments from measured results. Website source lives in [systemsofagents/site](https://github.com/systemsofagents/site).
