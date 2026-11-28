@@ -2,6 +2,10 @@
 
 Run the **same agent implementation** against transcript recall, repeated compaction, or a live task. Swap the activation code and the compaction policy independently. The runner owns the clock, input stream, paired cases and scoring; your agent owns what enters working context, when to cut, and what to recover.
 
+## Stability contract
+
+Benchmarks should remain reusable across months and model releases. Keep task inputs, environment behavior, scoring rules, and the agent interface stable enough to rerun a published study. Pin scenario, dataset, adapter, and grader versions in each run. Treat changes that affect comparability as a new benchmark version, retain the old version or its reproducible revision, and document what changed. Model-specific tuning belongs in study configurations, not in shared scoring. Keep an offline smoke path; publish measured claims in [Studies](../studies/README.md).
+
 ## Five-minute start
 
 From this directory, with Python 3.11+. No install, model key, or download:

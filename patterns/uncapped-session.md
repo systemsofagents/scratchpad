@@ -56,4 +56,4 @@ Early in a long chat, the user approves sending a report automatically. A week l
 
 **Limit:** “Uncapped” describes the logical session, not infinite storage, perfect memory, or a promise the model uses every archived fact. Retention, model context, and per-activation retrieval are independently bounded.
 
-[Concepts](../CONCEPTS.md) · [Research track and experiment designs](../notes/01-uncapped-session.md) · [Pi session/context spec](../specs/pi-session-context.md) · [Prototype](../prototypes/pi-session-context/README.md) · [Benchmark runner](../benchmarks/README.md)
+[Concepts](../CONCEPTS.md) · [Research track](../notes/01-uncapped-session.md) · [Compaction study](../studies/01a-effective-context/README.md) · [Archive recall study](../studies/01b-archive-recall/README.md) · [Pi session/context spec](../specs/pi-session-context.md) · [Prototype](../prototypes/pi-session-context/README.md) · [Benchmark runner](../benchmarks/README.md)

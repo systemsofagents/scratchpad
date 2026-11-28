@@ -1,6 +1,6 @@
 # Track 03: Search and hill climbing
 
-**Status:** Proposed experiments; no results yet.
+**Role:** Research agenda. The scorecard below is shared across the linked studies.
 
 This track studies two ways to improve a system of agents. It can search for a better trajectory within one task, or learn across tasks which changes to its own configuration lead to better outcomes. It complements [Track 01: The uncapped session](01-uncapped-session.md). Within a task, does judge-guided search return a better verified result for the same spend? Across tasks, does changing the agent system improve the next session, including its difficult cases? A session can answer the first question. The second requires repeated, independent runs of the system-improvement process and evaluation on tasks held out from that process.
 
@@ -10,13 +10,11 @@ A proposer supplies a policy over possible next actions. If token log probabilit
 
 ## Experiment 03A: Does guided search improve delivery at equal spend?
 
-Reuse Track 01B's synthetic, correction-sensitive archive fixture in a resettable simulated environment. An old instruction and a later correction disagree about an appointment. After both fall out of working context, the agent must make the currently authorized edit, preserve unrelated entries, and cite the governing source. Include a missing-evidence control where asking instead of acting is correct. A frozen checker grades final state, cited evidence, and the event log. Speculative branches use isolated snapshots with no real side effects; only the selected trajectory may commit in the fixture. Terminal-state checking and repeated-trial reliability have a precedent in [τ-bench](https://arxiv.org/abs/2406.12045).
+[Study 03A: Guided search at equal spend](../studies/03a-guided-search/README.md) owns the protocol, configurations, and results for this question.
 
-1. **Compare two inner-loop policies.** Give both the same proposer, tools, initial state, and task instances. The guided policy explores continuations and uses a judge to choose which to pursue and return. The baseline spends the same allowance on independent direct attempts and selects from the completed attempts using the same terminal judge. Also retain the direct single-trajectory policy as a reference. With the proposer and terminal judge held fixed, the matched comparison tests whether adaptive branching helps more than spending on more independent attempts. Charge proposal, judge, and tool calls to each policy. Keep the independent checker hidden from both.
-2. **Measure progress at common spend checkpoints.** Let each session stop naturally within a declared budget cap. At each checkpoint, record the result the policy could actually return using only information available by then. Carry a finished session’s answer forward and retain its actual cost. Verify these snapshots offline. A correct discarded branch counts as evidence about the proposer, while only the returned result counts as a delivery success. Search strategy and allocation of test-time compute can affect outcomes even with the same underlying model. [Snell et al.](https://arxiv.org/abs/2408.03314)
 ## Experiment 03B: Can a system improve steadily across tasks?
 
-**Compare two outer-loop policies.** Start both from the same agent configuration. Let hill climbing propose changes to one component, such as the stopping rule, and accept candidates on a development panel. Reflective prompt search has a precedent in [GEPA](https://arxiv.org/abs/2507.19457); start with a smaller controlled experiment. Give random configuration search the same configuration space, starting point, development tasks, and total evaluation spend. Freeze each policy’s incumbent at predeclared spend checkpoints. Evaluate the frozen configurations on a locked task panel at the same per-session allowance. Repeat the entire outer search with fresh seeds. Release held-out results only after the trajectories are frozen. Repeatedly using the same panel to make design choices turns it into development data; use a fresh confirmation panel if that happens. [Dwork et al.](https://arxiv.org/abs/1506.02629)
+[Study 03B: Hill climbing across tasks](../studies/03b-system-hill-climbing/README.md) owns the protocol, configurations, and results for this question.
 
 ## Starter scorecard
 

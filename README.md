@@ -13,12 +13,26 @@ This project has two outputs: **design principles grounded in controlled studies
 - **Make behavior inspectable.** Pair verified outcomes, cost, and repeatability with replayable traces. Did the agent recover on its own, or did the user have to repeat the correction?
 - **Publish the limits of each finding.** State where a pattern helped, where it failed, and what to rerun when the model changes.
 
-Start with [Concepts](CONCEPTS.md) for the vocabulary behind the experiments, or try the [uncapped-session runner](benchmarks/README.md) for an early example of the measurement toolkit.
+- [Build from a pattern](patterns/README.md): durable designs and their limits.
+- [Read or reproduce a study](studies/README.md): protocols and evidence, including failures.
+- [Run a benchmark](benchmarks/README.md): shared tools to test another model or harness.
+
+[Concepts](CONCEPTS.md) defines the vocabulary used across all three.
 
 ## Patterns
 
 - [The uncapped session](patterns/uncapped-session.md): coordinate a main chat agent, an asynchronous compactor, and an archivist.
 - [All patterns](patterns/README.md).
+
+## Studies
+
+- [01A: Effective context under repeated compaction](studies/01a-effective-context/README.md): planned full-history versus bounded-context comparison.
+- [01B: Recovering decisions from archived history](studies/01b-archive-recall/README.md): planned follow-up, varying recall with compaction held fixed.
+- [All studies and their status](studies/README.md).
+
+## Benchmarks
+
+- [Uncapped-session benchmark runner](benchmarks/README.md): paired compaction and memory experiments with interchangeable agent hooks, native Pi fixtures, and public dataset adapters.
 
 ## Research tracks
 
@@ -39,8 +53,4 @@ Start with [Concepts](CONCEPTS.md) for the vocabulary behind the experiments, or
 
 - [Pi session context](prototypes/pi-session-context/README.md): runnable local context and recall examples, a native Pi Durable integration check, and a mocked Responses stream fixture. See the [provider caching notes](prototypes/pi-session-context/caching.md).
 
-## Benchmarks
-
-- [Uncapped-session benchmark runner](benchmarks/README.md): paired compaction and memory experiments with interchangeable agent hooks, native Pi fixtures, and public dataset adapters.
-
-Patterns describe system designs. Research track notes distinguish proposed experiments from measured results. Website source lives in [systemsofagents/site](https://github.com/systemsofagents/site).
+Research tracks are the agenda. Studies own the protocols and results; patterns link to the evidence without duplicating it. Website source lives in [systemsofagents/site](https://github.com/systemsofagents/site).
