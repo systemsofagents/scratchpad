@@ -12,7 +12,7 @@ Keep a new user turn independent of backend work: no conversation-wide lock whil
 
 ## One conversation, many attempts
 
-Route status questions, corrections, and cancellation to the existing work ID rather than starting it again. Make corrections visible to the backend and enforce consequential changes at the point of action even if a worker has not read them. The interaction agent should distinguish queued, running, blocked, and resolved using recorded state. Return a verified result or actionable blocker to the intended conversation; do not stream every backend step as a user update.
+Route status questions, corrections, and cancellation to the existing work ID rather than starting it again. Make corrections visible to the backend and enforce consequential changes at the point of action even if a worker has not read them. The interaction agent should distinguish queued, running, blocked, and resolved using recorded state. Return a verified result or actionable blocker to the intended conversation; do not stream every backend step as a user update. When background work across multiple jobs competes for the same person’s attention, route proactive updates through the [Outbox](outbox.md).
 
 [Commitments](commitments.md) keeps the work alive across turns. [Uncapped Session](uncapped-session.md) keeps the interaction coherent as history grows. The [Feed](feed.md) handles ambient signals; direct user turns bypass it. The [Supervisor Agent](supervisor-agent.md) reviews actions, not conversation latency. Neither a tight deadline nor a handoff grants new authority.
 
