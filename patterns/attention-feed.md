@@ -1,7 +1,7 @@
 # Feed has moved
 
-See [Feed](feed.md).
+See [Feed](../chapters/feed.md).
 
 ## First study
 
-See [the proposed study](feed.md#first-study).
+See [the proposed study](../chapters/feed.md#first-study).

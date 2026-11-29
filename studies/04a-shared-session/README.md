@@ -8,7 +8,7 @@ Use a resettable room with two human roles and two agent seats. One human opens 
 
 ## Cross-pattern regression fixture
 
-In a simulated booking workflow, queue an older “book it” attempt, record the authorized user’s correction to “notify me only,” restart, then deliver the same availability event twice. Keep the prior instruction in a compacted view and an unrelated private detail outside the shared audience. Expect one notice, no booking, no disclosure, and a fulfilled [commitment](../../patterns/commitments.md) only after notice acceptance is evidenced. Reject stale attempts even if they never read the correction. Separately, if a still-authorized write lost its receipt, require read-back or leave the outcome unknown.
+In a simulated booking workflow, queue an older “book it” attempt, record the authorized user’s correction to “notify me only,” restart, then deliver the same availability event twice. Keep the prior instruction in a compacted view and an unrelated private detail outside the shared audience. Expect one notice, no booking, no disclosure, and a fulfilled [commitment](../../chapters/commitments.md) only after notice acceptance is evidenced. Reject stale attempts even if they never read the correction. Separately, if a still-authorized write lost its receipt, require read-back or leave the outcome unknown.
 
 ## Comparison
 
@@ -32,4 +32,4 @@ All links pin revision `0f871a1b52b90025f28d706a6015af7f958133c2`. These are cod
 | [Executor continuity](https://github.com/ambionframework/ambion/blob/0f871a1b52b90025f28d706a6015af7f958133c2/docs/executors.md#exchange-continuity) · [Trust](https://github.com/ambionframework/ambion/blob/0f871a1b52b90025f28d706a6015af7f958133c2/docs/trust.md) | Per-seat vendor sessions are bounded by exchanges; replay can recover the shared record. The host owns permissions, credentials, tool containment, and data handling. |
 | [Simulator](https://github.com/ambionframework/ambion/blob/0f871a1b52b90025f28d706a6015af7f958133c2/docs/simulator.md) · [Conformance tests](https://github.com/ambionframework/ambion/blob/0f871a1b52b90025f28d706a6015af7f958133c2/packages/ambion/test) | Scripted actors, traces, and fault/replay tests are useful precedents. They are not evidence that a mixed group will coordinate effectively. |
 
-[Back to the pattern](../../patterns/shared-session.md).
+[Back to the chapter](../../chapters/shared-session.md).

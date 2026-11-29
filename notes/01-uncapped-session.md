@@ -1,6 +1,6 @@
 # Track 01: The uncapped session
 
-Test how far one tool-using conversation can grow while staying useful. The [uncapped session pattern](../patterns/uncapped-session.md) describes the three roles. The studies isolate the two mechanisms.
+Test how far one tool-using conversation can grow while staying useful. The [uncapped session pattern](../chapters/uncapped-session.md) describes the three roles. The studies isolate the two mechanisms.
 
 ## Experiment 01A: How far does compaction extend effective context?
 

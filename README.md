@@ -1,6 +1,6 @@
 # Systems of Agents
 
-How do we assemble people and agents that do useful work reliably over weeks and months? This public research notebook separates reusable designs, proposed experiments, and measured results. The pattern catalog is a set of hypotheses, not a claim that the systems work in production.
+How do we assemble people and agents that do useful work reliably over weeks and months? This public research notebook separates reusable designs, proposed experiments, and measured results. The chapters describe designs we’re testing, not a claim that the systems work in production.
 
 ## Two research pillars
 
@@ -17,11 +17,11 @@ Shared rooms, scoped authority, and evidence link the two.
 
 | If you want to build… | Start here |
 | --- | --- |
-| **A personal agent** that responds, notices changes, and follows through | [Steering](patterns/interaction-agent.md) → [Feed](patterns/feed.md) and [Outbox](patterns/outbox.md) → [Uncapped Session](patterns/uncapped-session.md) and [Commitments](patterns/commitments.md) |
-| **A room for people and agents** with shared work and bounded authority | [Shared Session](patterns/shared-session.md) → [Identity and Bounded Delegation](patterns/agent-identity-and-delegation.md) → [Oversight](patterns/supervisor-agent.md) |
-| **A research swarm** that accumulates verified progress | [Facts and Assumptions](patterns/facts-and-assumptions.md) → [Shared Session](patterns/shared-session.md) and [Commitments](patterns/commitments.md) → [Oversight](patterns/supervisor-agent.md) |
+| **A personal agent** that responds, notices changes, and follows through | [Steering](chapters/interaction-agent.md) → [Feed](chapters/feed.md) and [Outbox](chapters/outbox.md) → [Uncapped Session](chapters/uncapped-session.md) and [Commitments](chapters/commitments.md) |
+| **A room for people and agents** with shared work and bounded authority | [Shared Session](chapters/shared-session.md) → [Identity and Bounded Delegation](chapters/agent-identity-and-delegation.md) → [Oversight](chapters/supervisor-agent.md) |
+| **A research swarm** that accumulates verified progress | [Facts and Assumptions](chapters/facts-and-assumptions.md) → [Shared Session](chapters/shared-session.md) and [Commitments](chapters/commitments.md) → [Oversight](chapters/supervisor-agent.md) |
 
-The [pattern catalog](patterns/README.md) answers four questions: how work gets directed, how it continues across people and agents, who can act and how we check the result, and what warrants reaching a person.
+The [chapter index](chapters/README.md) answers four questions: how work gets directed, how it continues across people and agents, who can act and how we check the result, and what warrants reaching a person.
 
 New to the terminology? Start with [Concepts](CONCEPTS.md). To see the boundaries meet, read the [proposed booking correction fixture](studies/04a-shared-session/README.md#cross-pattern-regression-fixture).
 
@@ -39,7 +39,7 @@ python3 runner.py session --cut-after 3 --cut-after 6 --cut-after 9
 
 ## How the work is organized
 
-- [**Patterns**](patterns/README.md) describe stable responsibilities, handoffs, and boundaries. They have the highest bar for long-term relevance.
+- [**Chapters**](chapters/README.md) describe stable responsibilities, handoffs, and boundaries. They have the highest bar for long-term relevance.
 - [**Studies**](studies/README.md) test one claim against a baseline and preserve results, including failures and null results.
 - [**Benchmarks**](benchmarks/README.md) give us repeatable tasks and graders to rerun as models change.
 - [**Explainers**](explainers/README.md), [**specs**](specs/), and [**prototypes**](prototypes/) separate how something works today, what we want to design, and what we can run.

@@ -2,7 +2,7 @@
 
 **Status:** Planned. Run after freezing the compaction policy and workload from 01A.
 
-[Research track](../../notes/01-uncapped-session.md) · [Uncapped session pattern](../../patterns/uncapped-session.md) · [Benchmark runner](../../benchmarks/README.md)
+[Research track](../../notes/01-uncapped-session.md) · [Uncapped session pattern](../../chapters/uncapped-session.md) · [Benchmark runner](../../benchmarks/README.md)
 
 Freeze the workload and compactor selected in [01A](../01a-effective-context/README.md). The primary comparison is the same compaction policy **with and without bounded recall**. A diagnostic arm that receives the exact source evidence estimates how much failure is due to discovery rather than interpretation. Compare a different compactor separately.
 

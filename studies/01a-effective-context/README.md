@@ -2,7 +2,7 @@
 
 **Status:** Priority reference study. The existing runner has smoke fixtures; the matched long-context comparison has not been run.
 
-[Research track](../../notes/01-uncapped-session.md) · [Uncapped session pattern](../../patterns/uncapped-session.md) · [Benchmark runner](../../benchmarks/README.md)
+[Research track](../../notes/01-uncapped-session.md) · [Uncapped session pattern](../../chapters/uncapped-session.md) · [Benchmark runner](../../benchmarks/README.md)
 
 **Hypothesis:** On some workloads, a 250K working window with repeated compaction can support comparable task quality and instruction-following to a full-history run on the same ~1M-context model.
 

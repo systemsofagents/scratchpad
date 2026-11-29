@@ -6,23 +6,23 @@ A trigger (message, schedule, event, or handoff) makes work eligible. The harnes
 
 ## Signal and intent
 
-A **signal** is an input with a source and target: a message, reaction, voice turn, control in a generated UI, or an ambient event. **Intent** is the direction an authorized person meant to give within that scope. An observed change may call for replanning without changing the mandate. [Steering](patterns/interaction-agent.md) routes the signal to the right work and checks what it can change.
+A **signal** is an input with a source and target: a message, reaction, voice turn, control in a generated UI, or an ambient event. **Intent** is the direction an authorized person meant to give within that scope. An observed change may call for replanning without changing the mandate. [Steering](chapters/interaction-agent.md) routes the signal to the right work and checks what it can change.
 
 <a name="work-evidence-and-authority"></a>
 
 ## Work, mandate, and accountability
 
-A [commitment](patterns/commitments.md) or [shared exchange](patterns/shared-session.md) has an ID that outlives an attempt. A **mandate** records the outcome the work is meant to pursue and the constraints it must respect. **Accountability** identifies who owns the work, who may change its direction, and who checks it. [Oversight](patterns/supervisor-agent.md) checks the work against the current mandate; it cannot expand it.
+A [commitment](chapters/commitments.md) or [shared exchange](chapters/shared-session.md) has an ID that outlives an attempt. A **mandate** records the outcome the work is meant to pursue and the constraints it must respect. **Accountability** identifies who owns the work, who may change its direction, and who checks it. [Oversight](chapters/supervisor-agent.md) checks the work against the current mandate; it cannot expand it.
 
 ## Authority
 
 - **Identity:** Keep the actor distinct from the person or organization it represents. An authenticated message establishes who sent it, not what they can authorize.
-- **Scope:** [Permissions and the standing authorization mask](patterns/agent-identity-and-delegation.md) bound what the actor may do. Approval covers a particular effect within those limits.
-- **Shared state:** The [room journal](patterns/shared-session.md#room-exchange-activation) records what was said, by whom, and in what order; it does not establish that it is true. Room membership and read access do not grant authority to edit, disclose, or act outside the room.
+- **Scope:** [Permissions and the standing authorization mask](chapters/agent-identity-and-delegation.md) bound what the actor may do. Approval covers a particular effect within those limits.
+- **Shared state:** The [room journal](chapters/shared-session.md#room-exchange-activation) records what was said, by whom, and in what order; it does not establish that it is true. Room membership and read access do not grant authority to edit, disclose, or act outside the room.
 
 ## Evidence, fulfillment, and delivery
 
-[Facts and assumptions](patterns/facts-and-assumptions.md) distinguish supported claims from provisional premises. **Fulfillment** means the promised outcome has the agreed supporting evidence, not merely that an attempt ended or an intermediate step succeeded. **Delivery** is a separate outcome with its own evidence: a message accepted for sending, a delivered message, and a message read by a person are different states. The [Outbox](patterns/outbox.md) manages proactive delivery without treating silence as consent.
+[Facts and assumptions](chapters/facts-and-assumptions.md) distinguish supported claims from provisional premises. **Fulfillment** means the promised outcome has the agreed supporting evidence, not merely that an attempt ended or an intermediate step succeeded. **Delivery** is a separate outcome with its own evidence: a message accepted for sending, a delivered message, and a message read by a person are different states. The [Outbox](chapters/outbox.md) manages proactive delivery without treating silence as consent.
 
 ## History, context, and retrieval
 
