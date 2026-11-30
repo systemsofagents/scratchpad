@@ -41,6 +41,7 @@ python3 runner.py session --cut-after 3 --cut-after 6 --cut-after 9
 
 - [**Chapters**](chapters/README.md) describe stable responsibilities, handoffs, and boundaries. They have the highest bar for long-term relevance.
 - [**Studies**](studies/README.md) test one claim against a baseline and preserve results, including failures and null results.
+- [**Research resources**](resources/README.md) collect external case studies, source artifacts, and what their verification supports.
 - [**Benchmarks**](benchmarks/README.md) give us repeatable tasks and graders to rerun as models change.
 - [**Explainers**](explainers/README.md), [**specs**](specs/), and [**prototypes**](prototypes/) separate how something works today, what we want to design, and what we can run.
 
