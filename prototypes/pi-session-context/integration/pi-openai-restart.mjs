@@ -59,10 +59,13 @@ async function runChild(step, directory) {
   const requestFetch = async (url, init) => {
     const request = new Request(url, init)
     assert.equal(new URL(request.url).origin, "https://api.openai.com")
+    // Bound billable requests, including retried transport calls. The fixture
+    // also exercises extra edit/fork/reset behavior and is intentionally exempt.
+    if (live) assert.ok(requests.length < (step === "before" ? 1 : 2), "LIVE_REQUEST_LIMIT")
     const payload = await request.clone().json()
     requests.push(payload)
     if (live) {
-      const response = await fetch(request)
+      const response = await fetch(request, { redirect: "error" })
       statuses.push(String(response.status))
       if (!response.ok) {
         const error = (await response.clone().json().catch(() => null))?.error
