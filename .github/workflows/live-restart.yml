@@ -2,6 +2,11 @@ name: Live Pi restart canary
 
 on:
   workflow_dispatch:
+  # A reviewed change to this one file is also an explicit cloud launch request.
+  push:
+    branches: [main]
+    paths:
+      - '.github/live-pi-restart.request'
 
 permissions:
   contents: read

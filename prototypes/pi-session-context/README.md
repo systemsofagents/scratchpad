@@ -81,6 +81,8 @@ Use the same locked dependency install as `test:pi`. Live mode expects `OPENAI_A
 2. In that environment, under **Environment secrets**, add `OPENAI_API_KEY` with a dedicated OpenAI project key. Do not use a repository variable or put the value in a workflow input.
 3. On **Actions → Live Pi restart canary → Run workflow**, select `main`.
 
+For a browser-free launch via GitHub, explicitly update `.github/live-pi-restart.request` with a new request ID and merge that change into `main`. Only a `main` push changing that file triggers a live run; ordinary commits and pull-request checks remain no-key. The request file is not an input to the test.
+
 The workflow installs locked dependencies and verifies the offline fixture before the secret is exposed to the live step. It limits the canary to three live Responses requests using `gpt-6.2-astra`, sends only synthetic text, and publishes only a limited diagnostic or summary. It does not upload logs or session traces. This is a compatibility check; it does not test whether a model independently chooses to use a history-search tool.
 
 The wrapper uses public `createProvider`, `onPayload` and `onProviderStreamEvent` from the pinned Pi release. The stock adapter retains auth, tool normalization, streaming, and cancellation. The normalized assistant response does not contain the compaction item, but the stream observer receives it before normalization. No fork or private import is needed. Only completed replies with a normalized text anchor install a checkpoint. The final compaction item may follow the text, in which case the text anchors the transcript but is not repeated on the wire.
