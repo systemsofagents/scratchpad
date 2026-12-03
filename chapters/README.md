@@ -2,6 +2,14 @@
 
 Each chapter explores a recurring problem in building systems of agents: the roles, state, and handoffs that can solve it, and what we need to test.
 
+## Start with the system you want to build
+
+| If you want to build… | Start here |
+| --- | --- |
+| **A personal agent** that responds, notices changes, and follows through | [Steering](interaction-agent.md) → [Feed](feed.md) and [Outbox](outbox.md) → [Uncapped Session](uncapped-session.md) and [Commitments](commitments.md) |
+| **A room for people and agents** with shared work and bounded authority | [Shared Session](shared-session.md) → [Identity and Bounded Delegation](agent-identity-and-delegation.md) → [Oversight](supervisor-agent.md) |
+| **A research swarm** that accumulates verified progress | [Facts and Assumptions](facts-and-assumptions.md) → [Shared Session](shared-session.md) and [Commitments](commitments.md) → [Oversight](supervisor-agent.md) |
+
 <a name="test-index"></a>
 
 ## Direction
