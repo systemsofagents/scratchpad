@@ -1,0 +1,60 @@
+name: Live Pi restart canary
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scratchpad-live-pi-restart
+  cancel-in-progress: false
+
+jobs:
+  restart:
+    if: github.repository == 'systemsofagents/scratchpad' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: live-tests
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Install pinned Pi dependencies without a provider key
+        run: npm --prefix explainers/examples/pi-durable-session ci --ignore-scripts --no-audit --no-fund
+      - name: Verify the restart fixture without a provider key
+        working-directory: prototypes/pi-session-context
+        run: npm run test:pi:restart
+      - name: Run the live restart canary
+        working-directory: prototypes/pi-session-context
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-6.2-astra
+          RUN_LIVE_OPENAI_COMPACTION: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$OPENAI_API_KEY" ]]; then
+            echo "::error::Add OPENAI_API_KEY as an environment secret in live-tests."
+            exit 1
+          fi
+          umask 077
+          output="$(mktemp)"
+          trap 'rm -f "$output"' EXIT
+          if npm run test:pi:restart > "$output" 2>&1; then
+            {
+              echo "### Live Pi restart canary passed"
+              echo "- Model: \`$OPENAI_MODEL\`"
+              echo "- Commit: \`$GITHUB_SHA\`"
+              echo "- Verified: separate process reopened SQLite, replayed the compacted window, recovered the synthetic flag, and reset to the active transcript."
+              echo "- Request limit: three Responses requests; no traces uploaded."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            # Allow only the canary's deliberately constrained diagnostic line.
+            grep -E '^Live phase (before|after) failed: decisions=[a-z,]* HTTP=[0-9,]*; [A-Za-z_][A-Za-z0-9_]* at line [0-9?]+$' "$output" || true
+            echo "::error::Live Pi restart canary failed. Raw logs and traces were not uploaded."
+            exit 1
+          fi
