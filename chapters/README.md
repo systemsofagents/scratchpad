@@ -16,7 +16,7 @@ Each chapter explores a recurring problem in building systems of agents: the rol
 
 | Chapter | Use it when | First proposed check |
 | --- | --- | --- |
-| [Representative or Orchestrator?](representative-or-orchestrator.md) | One agent is the point of contact, and the team may or may not be visible. | [Expert effort and correction propagation](representative-or-orchestrator.md#first-study). |
+| [Representation and Orchestration](representation-and-orchestration.md) | Communication and coordination are distinct roles that can coexist. | [Expert effort and correction propagation](representation-and-orchestration.md#first-study). |
 | [Steering](interaction-agent.md) | People need to direct, correct, or stop work while agents carry it out. | [First useful reply and correction latency under load](interaction-agent.md#first-study). |
 | [Feed](feed.md) | Time-sensitive observations need a response without a full agent turn on every event. | [Timely outcomes versus activation cost](feed.md#first-study). |
 
