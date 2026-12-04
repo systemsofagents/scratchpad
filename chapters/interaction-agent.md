@@ -4,6 +4,8 @@
 
 **Status: proposed.** Keep people able to change the direction of work while agents carry it out. A steering signal can start work, adjust a running attempt, or stop it. A responsive interaction agent is one way to receive and route those signals.
 
+People may steer through a [representative or a visible orchestrator](representative-or-orchestrator.md). That changes what they can see and address, but not how the system makes the correction take effect.
+
 ## Bind the signal to the work
 
 - **Preserve its source and target.** Text, voice, reactions, and controls in generated UI can all carry direction. Record who or what emitted the signal, what it refers to, and the work, decision, or artifact version it targets. A reaction or button has only the meaning established for that specific message or control.

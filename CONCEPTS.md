@@ -10,6 +10,10 @@ A **signal** is an input with a source and target: a message, reaction, voice tu
 
 <a name="work-evidence-and-authority"></a>
 
+## Agent and system
+
+An agent can serve as the point of contact for a system of agents. A **representative** carries the conversation on the system’s behalf; a **visible orchestrator** exposes the work and lets a user steer a specific line. This is a distinction about the interface, not about whether coordination happens behind it. See [Representative or Orchestrator?](chapters/representative-or-orchestrator.md).
+
 ## Work, mandate, and accountability
 
 A [commitment](chapters/commitments.md) or [shared exchange](chapters/shared-session.md) has an ID that outlives an attempt. A **mandate** records the outcome the work is meant to pursue and the constraints it must respect. **Accountability** identifies who owns the work, who may change its direction, and who checks it. [Oversight](chapters/supervisor-agent.md) checks the work against the current mandate; it cannot expand it.
