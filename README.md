@@ -21,7 +21,7 @@ python3 runner.py session --cut-after 3 --cut-after 6 --cut-after 9
 
 ## How you work with the system
 
-A representative handles communication on the system’s behalf. An orchestrator coordinates the work. One agent can fill both roles, or separate agents can work together. See [Representation and Orchestration](chapters/representation-and-orchestration.md).
+Task-oriented agents do a class of work. Meta-agents help them do it: representatives handle communication, and orchestrators coordinate the work. See [Archetypes](chapters/archetypes.md).
 
 We use long-running assistance and expert-steered projects as settings for testing the same design questions: what people can steer, what keeps going in the background, and how the system shows what actually happened.
 

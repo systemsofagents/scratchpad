@@ -1,3 +1,3 @@
-# Representation and Orchestration
+# Archetypes
 
-This chapter has moved to [Representation and Orchestration](representation-and-orchestration.md).
+This chapter has moved to [Archetypes](archetypes.md).
