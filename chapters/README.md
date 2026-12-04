@@ -6,9 +6,9 @@ Each chapter explores a recurring problem in building systems of agents: the rol
 
 | If you want to build… | Start here |
 | --- | --- |
-| **A personal agent** that responds, notices changes, and follows through | [Steering](interaction-agent.md) → [Feed](feed.md) and [Outbox](outbox.md) → [Uncapped Session](uncapped-session.md) and [Commitments](commitments.md) |
+| **An agent interface** that responds, notices changes, and follows through | [Steering](interaction-agent.md) → [Feed](feed.md) and [Outbox](outbox.md) → [Uncapped Session](uncapped-session.md) and [Commitments](commitments.md) |
 | **A room for people and agents** with shared work and bounded authority | [Shared Session](shared-session.md) → [Identity and Bounded Delegation](agent-identity-and-delegation.md) → [Oversight](supervisor-agent.md) |
-| **A research swarm** that accumulates verified progress | [Facts and Assumptions](facts-and-assumptions.md) → [Shared Session](shared-session.md) and [Commitments](commitments.md) → [Oversight](supervisor-agent.md) |
+| **A team** that accumulates verified progress on a hard project | [Facts and Assumptions](facts-and-assumptions.md) → [Shared Session](shared-session.md) and [Commitments](commitments.md) → [Oversight](supervisor-agent.md) |
 
 <a name="test-index"></a>
 
@@ -16,6 +16,7 @@ Each chapter explores a recurring problem in building systems of agents: the rol
 
 | Chapter | Use it when | First proposed check |
 | --- | --- | --- |
+| [Representative or Orchestrator?](representative-or-orchestrator.md) | One agent is the point of contact, and the team may or may not be visible. | [Expert effort and correction propagation](representative-or-orchestrator.md#first-study). |
 | [Steering](interaction-agent.md) | People need to direct, correct, or stop work while agents carry it out. | [First useful reply and correction latency under load](interaction-agent.md#first-study). |
 | [Feed](feed.md) | Time-sensitive observations need a response without a full agent turn on every event. | [Timely outcomes versus activation cost](feed.md#first-study). |
 
