@@ -12,7 +12,7 @@ A **signal** is an input with a source and target: a message, reaction, voice tu
 
 ## Agent and system
 
-An agent can serve as the point of contact for a system of agents. A **representative** carries the conversation on the system’s behalf; a **visible orchestrator** exposes the work and lets a user steer a specific line. This is a distinction about the interface, not about whether coordination happens behind it. See [Representative or Orchestrator?](chapters/representative-or-orchestrator.md).
+A **representative** communicates on the system’s behalf. An **orchestrator** coordinates work across agents. These roles can coexist and need not be filled by the same agent. How much of the work the user can see or steer is a separate design choice. See [Representation and Orchestration](chapters/representation-and-orchestration.md).
 
 ## Work, mandate, and accountability
 
