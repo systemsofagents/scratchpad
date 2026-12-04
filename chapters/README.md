@@ -16,7 +16,7 @@ Each chapter explores a recurring problem in building systems of agents: the rol
 
 | Chapter | Use it when | First proposed check |
 | --- | --- | --- |
-| [Representation and Orchestration](representation-and-orchestration.md) | Communication and coordination are distinct roles that can coexist. | [Expert effort and correction propagation](representation-and-orchestration.md#first-study). |
+| [Archetypes](archetypes.md) | Task-oriented agents do the work; meta-agents help them do it. | [Expert effort and correction propagation](archetypes.md#first-study). |
 | [Steering](interaction-agent.md) | People need to direct, correct, or stop work while agents carry it out. | [First useful reply and correction latency under load](interaction-agent.md#first-study). |
 | [Feed](feed.md) | Time-sensitive observations need a response without a full agent turn on every event. | [Timely outcomes versus activation cost](feed.md#first-study). |
 

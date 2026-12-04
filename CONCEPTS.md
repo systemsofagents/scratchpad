@@ -12,7 +12,7 @@ A **signal** is an input with a source and target: a message, reaction, voice tu
 
 ## Agent and system
 
-A **representative** communicates on the system’s behalf. An **orchestrator** coordinates work across agents. These roles can coexist and need not be filled by the same agent. How much of the work the user can see or steer is a separate design choice. See [Representation and Orchestration](chapters/representation-and-orchestration.md).
+A **task-oriented agent** is optimized for a class of tasks. A **meta-agent** enables other agents to work. Representatives and orchestrators are two meta-agent archetypes, responsible for communication and coordination respectively. These roles can coexist. See [Archetypes](chapters/archetypes.md).
 
 ## Work, mandate, and accountability
 
