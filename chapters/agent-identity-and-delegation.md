@@ -1,6 +1,8 @@
-# Agent identity and bounded delegation
+# Identity and Delegation
 
-**Status: proposed.** Give each independently permissioned agent a service identity. Keep that identity visible when it acts for a person. An audit record should tell us both who performed the action and whose authority it used.
+<a name="agent-identity-and-bounded-delegation"></a>
+
+**Status: proposed.** Give agents with their own permissions a service identity. When an agent acts for someone, record who acted and whose authority it used.
 
 ## Two ways to act
 
