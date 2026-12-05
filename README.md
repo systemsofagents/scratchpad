@@ -1,6 +1,6 @@
 # Systems of Agents
 
-This is the research notebook for [Systems of Agents](https://systemsofagents.org/). I want to know which ways of building agent systems keep working when the context fills up, the user changes their mind, or the model gets replaced.
+This is the research notebook for [Systems of Agents](https://systemsofagents.org/). I want to know what still works when the context fills up, the user changes direction, or the model changes.
 
 ## What we have checked
 
@@ -25,7 +25,7 @@ Task-oriented agents do a class of work. Meta-agents help them do it: representa
 
 We use long-running assistance and expert-steered projects as settings for testing the same design questions: what people can steer, what keeps going in the background, and how the system shows what actually happened.
 
-## Where to go next
+## Read more
 
 - [Chapters and reading paths](chapters/README.md): design ideas and what would test them.
 - [Studies](studies/README.md) and [benchmarks](benchmarks/README.md): experiments, results, and tasks we can rerun when models change.
