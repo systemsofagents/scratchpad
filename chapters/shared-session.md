@@ -1,6 +1,8 @@
-# The shared session
+# Shared Session
 
-**Status: proposed; Ambion supplies implementation precedent.** A shared session is a durable room where people and agents work toward a goal. Give the group a common record and rules for taking part, without giving every participant the same attention, context, or authority.
+<a name="the-shared-session"></a>
+
+**Status: proposed.** A shared session gives people and agents a common record of their work. Sharing a session does not mean sharing all context, attention, or authority. [Ambion provides a working example](#what-ambion-contributes).
 
 ## Room, exchange, activation
 
@@ -28,4 +30,4 @@ A human asks for a release brief. A researcher and an editor work in parallel. T
 
 At [the reviewed Ambion revision](https://github.com/ambionframework/ambion/blob/0f871a1b52b90025f28d706a6015af7f958133c2/docs/room.md), the room folds one ordered journal into participants, roster, pending wakes, leases, and exchange state. Its ordinary speech commits check the journal's current end against `readThrough`; the narrower “relevant correction” rule above is a research option, not Ambion's current rule. Ambion separates durable delivery from live publication, addresses messages without creating private channels, and reuses a seat's vendor session within an exchange without making it the room's source of truth. Its resource queue is independent of room freshness. See the [source map and proposed study](../studies/04a-shared-session/README.md) for what the implementation does and does not guarantee.
 
-Combine this pattern with [uncapped sessions](uncapped-session.md) when context grows, [bounded delegation](agent-identity-and-delegation.md) for actor and authority, and [Oversight](supervisor-agent.md) for consequential decisions, claims, and effects.
+Combine this pattern with [uncapped sessions](uncapped-session.md) when context grows, [Identity and Delegation](agent-identity-and-delegation.md) for who can act and on whose behalf, and [Oversight](supervisor-agent.md) for consequential decisions, claims, and effects.
