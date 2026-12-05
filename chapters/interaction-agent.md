@@ -2,7 +2,7 @@
 
 <a name="interaction-agent"></a>
 
-**Status: proposed.** Keep people able to change the direction of work while agents carry it out. A steering signal can start work, adjust a running attempt, or stop it. A responsive interaction agent is one way to receive and route those signals.
+**Status: proposed.** Let people start, redirect, or stop work without waiting for agents to finish.
 
 A [representative](archetypes.md#three-starting-archetypes) can receive a correction while an orchestrator coordinates how it takes effect. Users may see more or less of the underlying work without changing who performs either role.
 

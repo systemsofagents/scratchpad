@@ -1,6 +1,6 @@
 # Archetypes
 
-**Status: proposed.** Some agents are optimized to do a certain kind of work. Others exist to help agents do their work. Call the second group **meta-agents**. This distinction is about what an agent is responsible for, not which model it runs or how much autonomy it has.
+**Status: proposed.** Task-oriented agents do the work. **Meta-agents** help them do it. The distinction is about responsibility, not which model an agent runs or how much autonomy it has.
 
 ## Three starting archetypes
 

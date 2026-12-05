@@ -1,6 +1,8 @@
-# The uncapped session
+# Uncapped Session
 
-**Status: proposed.** Keep a tool-using conversation useful after its transcript no longer fits in one model call. Compaction keeps work moving, archive retrieval recovers exact evidence, and scoped subagents can work through more context than the main agent needs to carry.
+<a name="the-uncapped-session"></a>
+
+**Status: proposed.** Keep a conversation useful after its history no longer fits in one model call. Compaction keeps work moving, archive retrieval recovers exact evidence, and scoped subagents can work through more context than the main agent needs to carry.
 
 ## The problem
 
@@ -14,7 +16,7 @@ Three standing roles maintain continuity around one durable session. They activa
 | --- | --- | --- |
 | **Main chat agent** | User messages or notifications in the main chat | The live conversation. It decides what to do, uses tools under current permissions, and looks up older evidence when it matters. |
 | **Compaction agent** | An early context-budget trigger or another configured checkpoint | A compact, source-linked checkpoint of the covered history: objectives, current constraints, decisions, and unfinished work. It runs asynchronously so the next activation can usually reuse a ready checkpoint instead of waiting. |
-| **Archive agent (archivist)** | Older history becoming eligible for archiving, or a maintenance wake | Preserving original events under the retention policy, maintaining their stable IDs and search indexes, and catching up or rebuilding indexes when needed. It does not rewrite the conversation or decide what the main agent may see. |
+| **Archivist** | Older history becoming eligible for archiving, or a maintenance wake | Preserving original events under the retention policy, maintaining their stable IDs and search indexes, and catching up or rebuilding indexes when needed. It does not rewrite the conversation or decide what the main agent may see. |
 
 ```text
 user message or notification ──► main chat agent
